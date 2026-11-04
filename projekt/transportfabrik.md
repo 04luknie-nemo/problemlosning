@@ -10,7 +10,11 @@ Först konsol som UI. Sedan 2D-visualisering i Unity. Fokus ligger på logiken, 
 
 ## Regel för mönster
 
-Ett mönster tas bara med när ett problem i fabriken ropar efter det. Alla mönster i listan behöver inte vara med. Där jag väljer bort ett mönster skriver jag varför i `BESLUT.md`, och det är lika värdefullt som att använda det.
+Målet är att baka in de 16 mönster läraren listat för kursen. Varje mönster ska ändå motiveras av ett problem som finns i fabriken: "Vilket problem löser mönstret, och har jag det problemet?" Om ett mönster inte passar naturligt skriver jag varför i `BESLUT.md`, och det är lika värdefullt som att använda det.
+
+Mönster utanför lärarens lista, till exempel Iterator, Mediator, Memento och Visitor, är inte i fokus.
+
+Två mönster på listan kommer inte från Gang of Four: Simple Factory är ett vanligt idiom, och Repository och Unit of Work kommer från Martin Fowlers bok om arkitektur för företagsapplikationer.
 
 För varje mönster skriver jag i `BESLUT.md`:
 
@@ -75,6 +79,20 @@ Idéer, inte krav. Varje rad prövas mot regeln ovan.
 | L | Mars saknar båt. Vad händer om `SkapaBåt()` kastar ett undantag? |
 | I | Små gränssnitt. En drönare tankas inte, ett tåg landar inte. |
 | D | Core beror på `IKlocka`, `IRepository` och liknande, aldrig på filer, konsol eller Unity. |
+
+## Code smells som signaler
+
+Ett code smell är ofta signalen som pekar mot ett mönster. När jag ser ett smell i min kod noterar jag det i `BESLUT.md` innan jag refaktorerar.
+
+| Code smell | Mönster att pröva |
+|---|---|
+| Samma switch på flera ställen | Factory Method, Strategy, State |
+| Lång parameterlista i en konstruktor | Builder |
+| Shotgun surgery vid ny transporttyp | Factory Method, Abstract Factory |
+| God class, till exempel en `Fabrik` som gör allt | Facade utåt, uppdelning inåt (S) |
+| Hårt beroende till databas eller fil | Repository, DI (D) |
+
+Jag håller också koll på coupling (hur mycket en klass vet om en annan) och cohesion (hur väl delarna i en klass hör ihop).
 
 ## Faser
 
