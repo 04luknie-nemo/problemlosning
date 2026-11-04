@@ -77,6 +77,7 @@ li.is-done .text > span:first-child { color: var(--muted); text-decoration: line
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
 .chip { font: 400 12px var(--font-mono); color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
 .meta a { font-size: 13px; color: var(--accent); }
+.chip.pair { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .empty { padding: 18px 16px; color: var(--muted); }
 .hide-done li.is-done { display: none; }
 footer { font-size: 13px; color: var(--muted); max-width: 62ch; }
@@ -121,7 +122,7 @@ const TRACKS = [
         { id: "v45-mo-lista", text: "Fyll i min info i listan S25 Problemlösning." },
         { id: "v45-mo-system", text: "Systemperspektiv: Nextory, och var systemutvecklare jobbar (produktbolag eller digital byrå)." },
         { id: "v45-mo-affar", text: "Affärsvärde och hur det delas upp i features och infrastruktur." },
-        { id: "v45-mo-doman", text: "Kunskapsdomän-övningen: affärsvärde, features, infrastruktur, skiss och frågor till kunden.", where: "seminarier/" },
+        { id: "v45-mo-doman", text: "Kunskapsdomän-övningen: affärsvärde, features, infrastruktur, skiss och frågor till kunden.", where: "seminarier/", pair: true },
         { id: "v45-mo-skala", text: "Var ligger jag på skalan design av feature till implementation av feature?" },
         { id: "v45-mo-eko", text: "Ekosystem: vad det är, och hur .NET och Azure överlappar." },
         { id: "v45-mo-begrepp", text: "Nya begrepp: nyanserad förståelse, designbeslut mot syntax, robust mjukvara, otydligt problem.", where: "att-tanka-i-system/" },
@@ -155,7 +156,7 @@ const TRACKS = [
           { id: "v45-on-dp-kat", text: "Övning: vad handlar creational, structural och behavioural om?" },
           { id: "v45-on-dp-kan", text: "Övning: vilka mönster kan jag, och vilka behöver jag öva mer på?" },
           { id: "v45-on-dp-varje", text: "Övning: för varje mönster, när används det, när inte, vilket problem löser det, och är det fortfarande relevant?", where: "monster/" },
-          { id: "v45-on-dp-eko", text: "Utvärdera listan Ekosystemet PL S25. Var vill jag börja?" }
+          { id: "v45-on-dp-eko", text: "Utvärdera listan Ekosystemet PL S25. Var vill jag börja?", pair: true }
         ]},
         { label: "Arkitektur", items: [
           { id: "v45-on-ark-struktur", text: "Arkitektur som struktur: mappar, filer och vad ramverket ger." },
@@ -344,8 +345,9 @@ function renderItem(i) {
   const text = document.createElement("div"); text.className = "text";
   const span = document.createElement("span"); span.textContent = i.text;
   text.append(span);
-  if (i.where || i.link) {
+  if (i.where || i.link || i.pair) {
     const meta = document.createElement("div"); meta.className = "meta";
+    if (i.pair) { const chip = document.createElement("span"); chip.className = "chip pair"; chip.textContent = "med kompis"; meta.append(chip); }
     if (i.where) { const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = i.where; meta.append(chip); }
     if (i.link) {
       const a = document.createElement("a"); a.href = i.link; a.target = "_blank"; a.rel = "noopener";
