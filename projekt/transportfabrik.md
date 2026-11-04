@@ -1,0 +1,96 @@
+# Projekt: Transportfabrik
+
+Plan för ett eget C#-projekt där jag tillämpar designmönster och SOLID. Koden bor i ett eget repo. Här finns planen, diskussionen och kopplingen till kursen.
+
+## Idé
+
+En fabrik ligger i mitten. Fyra grenar går ut: väg, järnväg, luft och sjö. Varje gren har en terminal (lastkaj, station, flygplats, hamn) som skapar sitt transportmedel och skickar ut gods längs grenen. Konsolen visar varje tick vad som produceras och var transporterna är.
+
+Först konsol som UI. Sedan 2D-visualisering i Unity. Fokus ligger på logiken, inte på grafiken.
+
+## Regel för mönster
+
+Ett mönster tas bara med när ett problem i fabriken ropar efter det. Alla mönster i listan behöver inte vara med. Där jag väljer bort ett mönster skriver jag varför i `BESLUT.md`, och det är lika värdefullt som att använda det.
+
+För varje mönster skriver jag i `BESLUT.md`:
+
+1. Problemet och signalen som pekar mot mönstret.
+2. Ett alternativ jag valde bort, och varför.
+3. När mönstret vore overkill eller fel.
+
+Fel jag jagar dokumenteras i `FELSOKNING.md` med stegen Förstå, Bryt ner, Hypotes, Pröva, Omvärdera.
+
+## Teknisk struktur
+
+| Projekt | Innehåll |
+|---|---|
+| `Fabrik.Core` | All logik. Klassbibliotek, `netstandard2.1` så att Unity kan använda det. Ingen `Console` här. |
+| `Fabrik.Konsol` | Konsolprogrammet. Visar simuleringen och tar emot kommandon. |
+| `Fabrik.Tester` | xUnit-tester mot Core. |
+
+Fördelning: jag skriver Core och konsolen. AI-assistenten förklarar, förhör och granskar. Unity-delen byggs av AI-assistenten när Core är klar, och den läser bara från Core.
+
+## Kandidater per mönster
+
+Idéer, inte krav. Varje rad prövas mot regeln ovan.
+
+### Creational
+
+| Mönster | Kandidat i fabriken |
+|---|---|
+| Simple Factory | `TransportFabrik.Skapa(typ)` med en switch. Startpunkten. |
+| Factory Method | Terminalerna skapar var sitt transportmedel. |
+| Builder | Tåg med lok och olika vagnar. Order med många valfria fält. |
+| Abstract Factory | Jorden och Mars som familjer av transporter som hör ihop. |
+| Singleton | Frestelsen: en global `Simulering.Instance`. Väg mot DI. |
+
+### Structural
+
+| Mönster | Kandidat i fabriken |
+|---|---|
+| Composite | Godset: container, pall, låda. Vikt räknas rekursivt. |
+| Decorator | Tillval på en transport: kylning, försäkring, GPS. |
+| Proxy | Cachande proxy framför en dyr ruttberäkning. |
+| Adapter | En underleverantör med eget API görs om till en `ITransport`. |
+| Repository och Unit of Work | Spara och ladda. Order och lager sparas tillsammans eller inte alls. |
+| Facade | `Fabriken.Skicka(order)` döljer resten för konsolen och Unity. |
+
+### Behavioural
+
+| Mönster | Kandidat i fabriken |
+|---|---|
+| Strategy | Val av transport: snabbast, billigast, lägst utsläpp. |
+| Observer | Händelser som "transport framme" och "lager fullt". |
+| Command | Spelarens kommandon, med kö och ångra. |
+| State | Transportens livscykel: lastar, på väg, försenad, lossar, återvänder, trasig. |
+| Template Method | `Terminal.Skicka()` med fasta steg där vissa steg skiljer sig per terminal. |
+| Chain of Responsibility | Ordervalidering: vikt, farligt gods, tull, budget, kapacitet. |
+
+### SOLID
+
+| Princip | Var den prövas |
+|---|---|
+| S | Terminalen skriver aldrig till konsolen. Lager, produktion och transport är separata. |
+| O | Ny transporttyp eller nytt tillval kräver en ny klass, inte ändrad kod. |
+| L | Mars saknar båt. Vad händer om `SkapaBåt()` kastar ett undantag? |
+| I | Små gränssnitt. En drönare tankas inte, ett tåg landar inte. |
+| D | Core beror på `IKlocka`, `IRepository` och liknande, aldrig på filer, konsol eller Unity. |
+
+## Faser
+
+Varje fas skapar problemet som nästa mönster kan lösa.
+
+- [ ] Fas 1, grunden: fabriken producerar, en lastbil kör, konsolen visar varje tick. Inga mönster.
+- [ ] Fas 2, fler transporter: if-kedja, sedan Simple Factory, sedan Factory Method.
+- [ ] Fas 3, godset: Composite och Builder.
+- [ ] Fas 4, transporterna lever: State och Observer.
+- [ ] Fas 5, spelaren styr: Command, Chain of Responsibility och Strategy.
+- [ ] Fas 6, tillval och prestanda: Decorator och Proxy.
+- [ ] Fas 7, omvärlden: Adapter, Repository och Unit of Work.
+- [ ] Fas 8, rymden: Abstract Factory och Liskov-problemet.
+- [ ] Fas 9, inför Unity: Facade och Singleton-beslutet. Sedan Unity.
+
+## Läs mer
+
+- Lärarens wiki: [Problemlösning](https://mardby.se/w/index.php?title=Probleml%C3%B6sning)
+- Refactoring.guru: [Design Patterns](https://refactoring.guru/design-patterns)
