@@ -98,17 +98,17 @@ Jag håller också koll på coupling (hur mycket en klass vet om en annan) och c
 
 ## Faser
 
-Varje fas skapar problemet som nästa mönster kan lösa.
+Varje fas skapar problemet som nästa mönster kan lösa. Avbockning sker på [framstegssidan](https://claude.ai/artifact/PiEqhJRqYTpA64h7NJ3BUY) och i issues i Transportfactory, inte här.
 
-- [ ] Fas 1, grunden: fabriken producerar, en lastbil kör, konsolen visar varje tick. Inga mönster.
-- [ ] Fas 2, fler transporter: if-kedja, sedan Simple Factory, sedan Factory Method.
-- [ ] Fas 3, godset: Composite och Builder.
-- [ ] Fas 4, transporterna lever: State och Observer.
-- [ ] Fas 5, spelaren styr: Command, Chain of Responsibility och Strategy.
-- [ ] Fas 6, tillval och prestanda: Decorator och Proxy.
-- [ ] Fas 7, omvärlden: Adapter, Repository och Unit of Work.
-- [ ] Fas 8, rymden: Abstract Factory och Liskov-problemet.
-- [ ] Fas 9, inför Godot: Facade, Singleton-beslutet, SOLID-genomgång och färdig konsolmeny. Sedan Godot.
+- Fas 1, grunden: fabriken producerar, en lastbil kör, konsolen visar varje tick. Inga mönster.
+- Fas 2, fler transporter: if-kedja, sedan Simple Factory, sedan Factory Method.
+- Fas 3, godset: Composite och Builder.
+- Fas 4, transporterna lever: State och Observer.
+- Fas 5, spelaren styr: Command, Chain of Responsibility och Strategy.
+- Fas 6, tillval och prestanda: Decorator och Proxy.
+- Fas 7, omvärlden: Adapter, Repository och Unit of Work.
+- Fas 8, rymden: Abstract Factory och Liskov-problemet.
+- Fas 9, inför Godot: Facade, Singleton-beslutet, SOLID-genomgång och färdig konsolmeny. Sedan Godot.
 
 ## Läs mer
 

@@ -17,7 +17,6 @@ Jag satsar på VG, för att det är där jag lär mig mest. Skillnaden mellan G 
 | `forhor/` | Logg över förhör med AI, med mina svar och feedbacken |
 | `seminarier/` | Förberedelser inför seminarier och case |
 | `framsteg/` | Sida där jag bockar av veckodokumenten och wikin: [öppna sidan](https://claude.ai/artifact/PiEqhJRqYTpA64h7NJ3BUY) |
-| `veckor/` | Checklista per vecka över lärarens veckodokument |
 | `projekt/` | Planer och diskussion för egna projekt där kursen tillämpas |
 
 ## Koppling till andra projekt
