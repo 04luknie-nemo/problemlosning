@@ -1,0 +1,425 @@
+<title>Problemlösning S25</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: en smal kolumn. Flikar per vecka och för wikin, sedan dagar som sektioner med kryssrader. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --fg: #16202a;
+  --muted: #5b6875;
+  --line: #d9dfe5;
+  --accent: #1f5fa8;
+  --accent-soft: #e3edf8;
+  --done: #2c7a4b;
+  --done-soft: #e2f1e8;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --surface: #182029; --fg: #e5ebf0; --muted: #94a2af; --line: #2a3541;
+    --accent: #7fb2ea; --accent-soft: #1d2d40; --done: #6fcf97; --done-soft: #17301f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --surface: #182029; --fg: #e5ebf0; --muted: #94a2af; --line: #2a3541;
+  --accent: #7fb2ea; --accent-soft: #1d2d40; --done: #6fcf97; --done-soft: #17301f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 15px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 14px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(28px, 6vw, 40px)/1.1 var(--font-display); margin: 0; text-wrap: balance; }
+.total { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bar { flex: 1 1 220px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--done); width: 0; transition: width .3s ease; }
+.count { font: 500 13px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.status { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+nav a {
+  flex: 0 0 auto; display: grid; gap: 2px; padding: 8px 14px; border-radius: 8px;
+  text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line);
+}
+nav a .n { font: 500 11px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+nav a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+nav a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.intro { display: grid; gap: 4px; }
+.intro h2 { font: 700 24px/1.2 var(--font-display); margin: 0; }
+.intro p { margin: 0; color: var(--muted); max-width: 62ch; }
+.tools { display: flex; justify-content: flex-end; }
+.toggle { font: 500 13px var(--font-body); color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+section.day { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.day-head h3 { font: 700 17px/1.3 var(--font-display); margin: 0; }
+.day-head .count { flex: 0 0 auto; }
+.day-head .count.full { color: var(--done); }
+h4 { font: 500 12px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; padding: 14px 16px 4px; }
+ul { list-style: none; margin: 0; padding: 0 0 6px; }
+li label { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 8px 16px; cursor: pointer; }
+li label:hover { background: var(--accent-soft); }
+li.sub label { padding-left: 48px; }
+input[type="checkbox"] { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--done); cursor: pointer; }
+.text { min-width: 0; }
+li.is-done .text > span:first-child { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.chip { font: 400 12px var(--font-mono); color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+.meta a { font-size: 13px; color: var(--accent); }
+.empty { padding: 18px 16px; color: var(--muted); }
+.hide-done li.is-done { display: none; }
+footer { font-size: 13px; color: var(--muted); max-width: 62ch; }
+footer code { font-family: var(--font-mono); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Systemutvecklare .NET · S25</div>
+    <h1>Problemlösning S25</h1>
+    <div class="total">
+      <div class="bar" aria-hidden="true"><span id="total-bar"></span></div>
+      <div class="count" id="total-count">0 av 0 klara</div>
+    </div>
+    <div class="status" id="status" role="status">Bockarna sparas i den här webbläsaren.</div>
+  </header>
+
+  <nav id="tabs" aria-label="Veckor och wiki"></nav>
+
+  <main id="view"></main>
+
+  <footer>
+    Veckornas innehåll ligger i <code>framsteg/index.html</code> i repot problemlosning. Ny vecka: be Claude lägga in veckodokumentet, så uppdateras sidan.
+  </footer>
+</div>
+
+<script>
+// INNEHÅLL. En flik per post i TRACKS. Ny vecka: lägg till en post med unika id:n.
+// Id:n får aldrig ändras, eftersom bockarna sparas per id.
+const WIKI = "https://mardby.se/w/index.php?title=";
+const w = t => WIKI + encodeURIComponent(t.replace(/ /g, "_"));
+
+const TRACKS = [
+  {
+    id: "v45", tab: "Vecka 45", dates: "2–6 nov",
+    title: "Vecka 45: systemperspektiv, design, SOLID och mönster",
+    lead: "Måndag och onsdag i sal. Tisdag och fredag eget arbete. Onsdagen är veckans tyngdpunkt.",
+    days: [
+      { title: "Måndag 2 nov · Systemperspektiv", groups: [{ items: [
+        { id: "v45-mo-kursinfo", text: "Läs kursinfo och kursplan. Gå med i Discord och Figjam." },
+        { id: "v45-mo-lista", text: "Fyll i min info i listan S25 Problemlösning." },
+        { id: "v45-mo-system", text: "Systemperspektiv: Nextory, och var systemutvecklare jobbar (produktbolag eller digital byrå)." },
+        { id: "v45-mo-affar", text: "Affärsvärde och hur det delas upp i features och infrastruktur." },
+        { id: "v45-mo-doman", text: "Kunskapsdomän-övningen: affärsvärde, features, infrastruktur, skiss och frågor till kunden.", where: "seminarier/" },
+        { id: "v45-mo-skala", text: "Var ligger jag på skalan design av feature till implementation av feature?" },
+        { id: "v45-mo-eko", text: "Ekosystem: vad det är, och hur .NET och Azure överlappar." },
+        { id: "v45-mo-begrepp", text: "Nya begrepp: nyanserad förståelse, designbeslut mot syntax, robust mjukvara, otydligt problem.", where: "att-tanka-i-system/" },
+        { id: "v45-mo-avsluta", text: "Avsluta dagen: vad tar jag med mig, och vad behöver jag jobba mer med?" },
+        { id: "v45-mo-spegel", text: "Vad menar Niklas med \"titta dig själv i spegeln\"?" }
+      ]}]},
+      { title: "Tisdag 3 nov · Eget arbete", groups: [{ items: [
+        { id: "v45-ti-wiki", text: "Läs wikins kapitel Att tänka i system.", link: w("Att tänka i system"), where: "att-tanka-i-system/" },
+        { id: "v45-ti-eko", text: "Repetera ekosystem." },
+        { id: "v45-ti-rep", text: "Repetera veckodokumentet. Saknas något vi pratade om?" }
+      ]}]},
+      { title: "Onsdag 4 nov · Design, SOLID, mönster och arkitektur", groups: [
+        { label: "Bra design", items: [
+          { id: "v45-on-dry", text: "The Pragmatic Programmer: DRY. Hur DRY är min kod?" },
+          { id: "v45-on-gitarr", text: "Är jag gitarrist eller musiker?" },
+          { id: "v45-on-design", text: "Vad är bra design, och varför spelar den roll?" },
+          { id: "v45-on-coupling", text: "Coupling och cohesion: förklara båda med ett exempel." },
+          { id: "v45-on-smells", text: "Code smells: long method, god class, duplicated code, long parameter list, feature envy, primitive obsession, shotgun surgery, upprepade switch-satser." },
+          { id: "v45-on-skuld", text: "Legacy-kod och teknisk skuld." },
+          { id: "v45-on-refakt", text: "Refaktorering: hur viktigt, hur AI ändrar det, och ett aktuellt exempel från branschen. Dela på Discord." }
+        ]},
+        { label: "SOLID", items: [
+          { id: "v45-on-solid-varfor", text: "Varför är SOLID viktigt?" },
+          { id: "v45-on-solid-tabell", text: "Övning: tabell med princip, förklaring, code smell som bryter mot den och vanlig lösning.", where: "att-tanka-i-system/" }
+        ]},
+        { label: "Designmönster", items: [
+          { id: "v45-on-dp-vad", text: "Vad är ett designmönster, och kan man kritisera dem?" },
+          { id: "v45-on-dp-nya", text: "Finns det nya mönster efter Gang of Four-boken? Vilka?" },
+          { id: "v45-on-dp-csharp", text: "Hur har C# förändrats så att vissa mönster är inbyggda?" },
+          { id: "v45-on-dp-csharp2", text: "Vilka delar av C# gör det enkelt att följa vissa mönster?" },
+          { id: "v45-on-dp-kat", text: "Övning: vad handlar creational, structural och behavioural om?" },
+          { id: "v45-on-dp-kan", text: "Övning: vilka mönster kan jag, och vilka behöver jag öva mer på?" },
+          { id: "v45-on-dp-varje", text: "Övning: för varje mönster, när används det, när inte, vilket problem löser det, och är det fortfarande relevant?", where: "monster/" },
+          { id: "v45-on-dp-eko", text: "Utvärdera listan Ekosystemet PL S25. Var vill jag börja?" }
+        ]},
+        { label: "Arkitektur", items: [
+          { id: "v45-on-ark-struktur", text: "Arkitektur som struktur: mappar, filer och vad ramverket ger." },
+          { id: "v45-on-ark-beroenden", text: "Beroenden och deras riktning: trelager, Clean, Onion och Hexagonal." },
+          { id: "v45-on-ark-gammalt", text: "Övning: gammalt projekt (Mini-Foodora). Arkitektur, var jag började, bias och styrkor." },
+          { id: "v45-on-ark-smells", text: "Mini-Foodora: hitta code smells.", sub: true },
+          { id: "v45-on-ark-graf", text: "Mini-Foodora: rita beroendegraf, hitta cykler och fundera på hur en bryts.", sub: true },
+          { id: "v45-on-ark-jamfor", text: "Mini-Foodora: jämför med arbetsgången för systemdesign.", sub: true },
+          { id: "v45-on-ark-claude", text: "Be Claude Code analysera ett repo." },
+          { id: "v45-on-ark-lasa", text: "Befintligt projekt: var börjar jag läsa?" }
+        ]},
+        { label: "Systemdesign", items: [
+          { id: "v45-on-sd-skillnad", text: "Skillnaden mellan systemarkitektur och systemdesign." },
+          { id: "v45-on-sd-recept", text: "Arbetsgången i sju steg: krav, last, API, datamodell, översiktlig design, svåra delar, avvägningar." }
+        ]}
+      ]},
+      { title: "Torsdag 5 nov · Fortsättning", groups: [{ items: [
+        { id: "v45-to-forts", text: "Fortsättning på onsdagens teman." }
+      ]}]},
+      { title: "Fredag 6 nov · Eget arbete", groups: [{ items: [
+        { id: "v45-fr-rep", text: "Repetera hela veckodokumentet och gör övningarna som är kvar." },
+        { id: "v45-fr-serie", text: "Självstudieserie: Problemlösning.", link: w("Problemlösning") },
+        { id: "v45-fr-kodlas", text: "Kodläsning vecka 45, som kopplar till onsdagens teman." },
+        { id: "v45-fr-video", text: "Valfritt: videon om 30 begrepp inom systemdesign." }
+      ]}]},
+      { title: "Projektet Transportfactory", groups: [{ items: [
+        { id: "v45-pr-forst", text: "Klart med SOLID-tabellen och kategorifrågorna innan jag börjar koda." },
+        { id: "v45-pr-beslut", text: "Första posten i docs/BESLUT.md: .NET 10 och Godot.", link: "https://github.com/04luknie-nemo/Transportfactory/blob/main/docs/BESLUT.md" },
+        { id: "v45-pr-fas1", text: "Issue #2, Fas 1: grunden.", link: "https://github.com/04luknie-nemo/Transportfactory/issues/2" }
+      ]}]}
+    ]
+  },
+  { id: "v46", tab: "Vecka 46", dates: "9–13 nov", title: "Vecka 46", lead: "", days: [] },
+  { id: "v47", tab: "Vecka 47", dates: "16–20 nov", title: "Vecka 47", lead: "", days: [] },
+  { id: "v48", tab: "Vecka 48", dates: "23–27 nov", title: "Vecka 48", lead: "", days: [] },
+  {
+    id: "wiki", tab: "Wikin", dates: "självstudier",
+    title: "Självstudieserien på wikin",
+    lead: "Läs i ordning. Varje sida har en övningssida. Svaren skriver jag själv i repot.",
+    days: [
+      { title: "Att tänka i system", groups: [{ items: [
+        ["Problemlösning genom ett systemperspektiv", true],
+        ["Nyanserad förståelse", true],
+        ["Designbeslut", true],
+        ["Robust mjukvara", true],
+        ["Att angripa ett oklart problem", true],
+        ["Din resa: från student till junior till senior", false]
+      ].flatMap(([t, ov]) => wikiItems(t, ov, "att-tanka-i-system/")) }]},
+      { title: "1. Designmönster", groups: [{ items: [
+        ["Introduktion till designmönster", true, null],
+        ["Strategy", true, "monster/strategy.md"],
+        ["Observer", true, "monster/observer.md"],
+        ["Factory", true, "monster/factory.md"],
+        ["Singleton", true, "monster/singleton.md"],
+        ["Dependency Injection", true, "monster/dependency-injection.md"],
+        ["Repository", true, "monster/"],
+        ["Adapter", false, "monster/"],
+        ["Decorator", false, "monster/"],
+        ["Anti-mönster och överanvändning", false, null]
+      ].flatMap(([t, ov, where]) => wikiItems(t, ov, where)) }]},
+      { title: "2. Felsökningsstrategi", groups: [{ items: [
+        { id: "wiki-felsokning", text: "Kapitlet byggs. Sidorna kommer senare.", link: w("Felsökningsstrategi") }
+      ]}]},
+      { title: "3. Verktyg för problemanalys", groups: [{ items: [
+        { id: "wiki-verktyg", text: "Kapitlet byggs. Sidorna kommer senare.", link: w("Verktyg för problemanalys") }
+      ]}]},
+      { title: "4. Att navigera i större kodbaser", groups: [{ items: [
+        { id: "wiki-kodbaser", text: "Kapitlet byggs. Sidorna kommer senare.", link: w("Att navigera i större kodbaser") }
+      ]}]},
+      { title: "5. Arkitektur och infrastruktur", groups: [{ items: [
+        { id: "wiki-arkitektur", text: "Kapitlet byggs. Sidorna kommer senare.", link: w("Arkitektur och infrastruktur") }
+      ]}]}
+    ]
+  }
+];
+
+function wikiItems(title, hasExercises, where) {
+  const slug = title.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const items = [{ id: "wiki-las-" + slug, text: "Läs: " + title, link: w(title) }];
+  if (hasExercises) items.push({ id: "wiki-ov-" + slug, text: "Övningar: " + title, link: w(title + "-övningar"), where: where || undefined, sub: true });
+  return items;
+}
+
+// TILLSTÅND. Bockar i databasen när sidan körs som artifact, annars i webbläsaren.
+const LS_KEY = "ps25-done";
+let done = {};
+let hideDone = false;
+let db = null, ref = null, docExists = false, readOnly = false;
+let writeChain = Promise.resolve();
+
+try { done = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { done = {}; }
+try { hideDone = localStorage.getItem("ps25-hide") === "1"; } catch (e) {}
+
+const $ = id => document.getElementById(id);
+const allItems = t => t.days.flatMap(d => d.groups.flatMap(g => g.items));
+const countOf = items => items.filter(i => done[i.id]).length;
+
+function current() {
+  const h = location.hash.replace("#", "");
+  return TRACKS.find(t => t.id === h) || TRACKS[0];
+}
+
+function renderTabs() {
+  const cur = current();
+  $("tabs").innerHTML = "";
+  TRACKS.forEach(t => {
+    const a = document.createElement("a");
+    a.href = "#" + t.id;
+    if (t.id === cur.id) a.setAttribute("aria-current", "page");
+    const items = allItems(t);
+    const label = document.createElement("span");
+    label.textContent = t.tab;
+    const n = document.createElement("span");
+    n.className = "n";
+    n.textContent = items.length ? countOf(items) + "/" + items.length : t.dates;
+    a.append(label, n);
+    $("tabs").append(a);
+  });
+}
+
+function renderTotal() {
+  const items = TRACKS.flatMap(allItems);
+  const c = countOf(items);
+  $("total-count").textContent = c + " av " + items.length + " klara";
+  $("total-bar").style.width = items.length ? (100 * c / items.length) + "%" : "0";
+}
+
+function renderView() {
+  const t = current();
+  const view = $("view");
+  view.innerHTML = "";
+  view.className = hideDone ? "wrap hide-done" : "wrap";
+
+  const intro = document.createElement("div");
+  intro.className = "intro";
+  const h2 = document.createElement("h2"); h2.textContent = t.title;
+  const p = document.createElement("p"); p.textContent = t.lead || (t.dates + ". Läraren publicerar veckodokumentet senare.");
+  intro.append(h2, p);
+  view.append(intro);
+
+  if (!t.days.length) {
+    const s = document.createElement("section"); s.className = "day";
+    const e = document.createElement("div"); e.className = "empty";
+    e.textContent = "Inget innehåll ännu. När veckodokumentet finns: be Claude lägga in det, så dyker delarna upp här.";
+    s.append(e); view.append(s);
+    return;
+  }
+
+  const tools = document.createElement("div"); tools.className = "tools";
+  const btn = document.createElement("button"); btn.className = "toggle"; btn.type = "button"; btn.id = "toggle-done";
+  btn.textContent = hideDone ? "Visa klara" : "Dölj klara";
+  btn.addEventListener("click", () => {
+    hideDone = !hideDone;
+    try { localStorage.setItem("ps25-hide", hideDone ? "1" : "0"); } catch (e) {}
+    renderView();
+  });
+  tools.append(btn); view.append(tools);
+
+  t.days.forEach(d => {
+    const s = document.createElement("section"); s.className = "day";
+    const head = document.createElement("div"); head.className = "day-head";
+    const h3 = document.createElement("h3"); h3.textContent = d.title;
+    const items = d.groups.flatMap(g => g.items);
+    const c = document.createElement("span"); c.className = "count" + (countOf(items) === items.length ? " full" : "");
+    c.textContent = countOf(items) + "/" + items.length;
+    head.append(h3, c); s.append(head);
+
+    d.groups.forEach(g => {
+      if (g.label) { const h4 = document.createElement("h4"); h4.textContent = g.label; s.append(h4); }
+      const ul = document.createElement("ul");
+      g.items.forEach(i => ul.append(renderItem(i)));
+      s.append(ul);
+    });
+    view.append(s);
+  });
+}
+
+function renderItem(i) {
+  const li = document.createElement("li");
+  if (i.sub) li.classList.add("sub");
+  if (done[i.id]) li.classList.add("is-done");
+  const label = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.id = "cb-" + i.id; box.checked = !!done[i.id]; box.disabled = readOnly;
+  box.addEventListener("change", () => toggle(i.id, box.checked));
+  const text = document.createElement("div"); text.className = "text";
+  const span = document.createElement("span"); span.textContent = i.text;
+  text.append(span);
+  if (i.where || i.link) {
+    const meta = document.createElement("div"); meta.className = "meta";
+    if (i.where) { const chip = document.createElement("span"); chip.className = "chip"; chip.textContent = i.where; meta.append(chip); }
+    if (i.link) {
+      const a = document.createElement("a"); a.href = i.link; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = i.link.includes("github.com") ? "Öppna på GitHub" : "Öppna på wikin";
+      a.addEventListener("click", e => e.stopPropagation());
+      meta.append(a);
+    }
+    text.append(meta);
+  }
+  label.append(box, text); li.append(label);
+  return li;
+}
+
+function renderAll() { renderTabs(); renderTotal(); renderView(); }
+
+function toggle(id, value) {
+  done = Object.assign({}, done, { [id]: value });
+  try { localStorage.setItem(LS_KEY, JSON.stringify(done)); } catch (e) {}
+  renderTabs(); renderTotal();
+  const li = document.getElementById("cb-" + id)?.closest("li");
+  if (li) li.classList.toggle("is-done", value);
+  const t = current();
+  // uppdatera dagens räknare utan att rita om listan
+  document.querySelectorAll(".day").forEach((s, idx) => {
+    const d = t.days[idx]; if (!d) return;
+    const items = d.groups.flatMap(g => g.items);
+    const c = s.querySelector(".day-head .count");
+    c.textContent = countOf(items) + "/" + items.length;
+    c.classList.toggle("full", countOf(items) === items.length);
+  });
+  if (ref && !readOnly) {
+    writeChain = writeChain.then(async () => {
+      if (docExists) await ref.update({ done: { [id]: value } });
+      else { await ref.set({ done: Object.assign({}, done) }); docExists = true; }
+    }).catch(err => {
+      if (err && err.code === "invalid_argument") {
+        readOnly = true;
+        $("status").textContent = "Du kan läsa men inte bocka av på den här sidan.";
+        renderView();
+      } else {
+        $("status").textContent = "Bocken kunde inte sparas. Försök igen om en stund.";
+      }
+    });
+  }
+}
+
+window.addEventListener("hashchange", renderAll);
+renderAll();
+
+// Databasen tänds när viewern svarar.
+(async () => {
+  if (!window.claude || !window.claude.use) return;
+  try { db = await window.claude.use("db"); } catch (e) { db = null; }
+  if (!db) return;
+  ref = db.doc("progress/main");
+  $("status").textContent = "Hämtar dina bockar…";
+  const timer = setTimeout(() => {
+    $("status").textContent = "Bockarna går inte att nå just nu. Det du ser kan vara inaktuellt.";
+  }, 10000);
+  ref.onSnapshot(snap => {
+    docExists = snap.exists;
+    const data = snap.exists ? snap.data() : null;
+    done = Object.assign({}, (data && data.done) || {});
+    try { localStorage.setItem(LS_KEY, JSON.stringify(done)); } catch (e) {}
+    if (!snap.metadata.fromCache) {
+      clearTimeout(timer);
+      $("status").textContent = readOnly ? "Du kan läsa men inte bocka av på den här sidan." : "Bockarna sparas och syns på alla dina enheter.";
+    }
+    renderAll();
+  }, err => {
+    clearTimeout(timer);
+    $("status").textContent = err && err.code === "revoked"
+      ? "Sidan har inte längre tillgång till bockarna."
+      : "Bockarna kunde inte hämtas. Ladda om sidan senare.";
+  });
+})();
+</script>
