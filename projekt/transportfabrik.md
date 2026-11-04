@@ -6,7 +6,9 @@ Plan för ett eget C#-projekt där jag tillämpar designmönster och SOLID. Kode
 
 En fabrik ligger i mitten. Fyra grenar går ut: väg, järnväg, luft och sjö. Varje gren har en terminal (lastkaj, station, flygplats, hamn) som skapar sitt transportmedel och skickar ut gods längs grenen. Konsolen visar varje tick vad som produceras och var transporterna är.
 
-Först konsol som UI. Sedan 2D-visualisering i Unity. Fokus ligger på logiken, inte på grafiken.
+Först konsol som UI. Sedan 2D-visualisering i Godot. Hela lösningen kör .NET 10 och C# 14.
+
+Kod och issues: [04luknie-nemo/Transportfactory](https://github.com/04luknie-nemo/Transportfactory). Fokus ligger på logiken, inte på grafiken.
 
 ## Regel för mönster
 
@@ -28,11 +30,11 @@ Fel jag jagar dokumenteras i `FELSOKNING.md` med stegen Förstå, Bryt ner, Hypo
 
 | Projekt | Innehåll |
 |---|---|
-| `Fabrik.Core` | All logik. Klassbibliotek, `netstandard2.1` så att Unity kan använda det. Ingen `Console` här. |
+| `Fabrik.Core` | All logik. Klassbibliotek, `net10.0`. Ingen `Console`, inget filsystem och inget Godot här. |
 | `Fabrik.Konsol` | Konsolprogrammet. Visar simuleringen och tar emot kommandon. |
 | `Fabrik.Tester` | xUnit-tester mot Core. |
 
-Fördelning: jag skriver Core och konsolen. AI-assistenten förklarar, förhör och granskar. Unity-delen byggs av AI-assistenten när Core är klar, och den läser bara från Core.
+Fördelning: jag skriver Core och konsolen. AI-assistenten förklarar, förhör och granskar. Godot-delen byggs av AI-assistenten när Core är klar, och den läser bara från Core.
 
 ## Kandidater per mönster
 
@@ -57,7 +59,7 @@ Idéer, inte krav. Varje rad prövas mot regeln ovan.
 | Proxy | Cachande proxy framför en dyr ruttberäkning. |
 | Adapter | En underleverantör med eget API görs om till en `ITransport`. |
 | Repository och Unit of Work | Spara och ladda. Order och lager sparas tillsammans eller inte alls. |
-| Facade | `Fabriken.Skicka(order)` döljer resten för konsolen och Unity. |
+| Facade | `Fabriken.Skicka(order)` döljer resten för konsolen och Godot. |
 
 ### Behavioural
 
@@ -78,7 +80,7 @@ Idéer, inte krav. Varje rad prövas mot regeln ovan.
 | O | Ny transporttyp eller nytt tillval kräver en ny klass, inte ändrad kod. |
 | L | Mars saknar båt. Vad händer om `SkapaBåt()` kastar ett undantag? |
 | I | Små gränssnitt. En drönare tankas inte, ett tåg landar inte. |
-| D | Core beror på `IKlocka`, `IRepository` och liknande, aldrig på filer, konsol eller Unity. |
+| D | Core beror på `IKlocka`, `IRepository` och liknande, aldrig på filer, konsol eller Godot. |
 
 ## Code smells som signaler
 
@@ -106,7 +108,7 @@ Varje fas skapar problemet som nästa mönster kan lösa.
 - [ ] Fas 6, tillval och prestanda: Decorator och Proxy.
 - [ ] Fas 7, omvärlden: Adapter, Repository och Unit of Work.
 - [ ] Fas 8, rymden: Abstract Factory och Liskov-problemet.
-- [ ] Fas 9, inför Unity: Facade och Singleton-beslutet. Sedan Unity.
+- [ ] Fas 9, inför Godot: Facade, Singleton-beslutet, SOLID-genomgång och färdig konsolmeny. Sedan Godot.
 
 ## Läs mer
 
