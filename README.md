@@ -16,6 +16,7 @@ Jag satsar på VG, för att det är där jag lär mig mest. Skillnaden mellan G 
 | `monster/` | En fil per designmönster: mina svar på övningarna och egna exempel |
 | `forhor/` | Logg över förhör med AI, med mina svar och feedbacken |
 | `seminarier/` | Förberedelser inför seminarier och case |
+| `veckor/` | Checklista per vecka över lärarens veckodokument |
 | `projekt/` | Planer och diskussion för egna projekt där kursen tillämpas |
 
 ## Koppling till andra projekt
