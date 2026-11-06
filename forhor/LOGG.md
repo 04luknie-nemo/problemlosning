@@ -116,6 +116,18 @@ Viktigast:
 
 Status: klar för G efter tredje försöket. Kan flyttas till Kan förklara.
 
+### Strategy: gymmets månadsavgift
+
+Diskuterat: avgiften räknas olika för student, pensionär, vanlig medlem och företag, och ett familjepaket ska läggas till. Signalen är en växande if-kedja där alla fall gör samma sak på olika sätt. Lösningen är ett interface och en klass per variant. Alternativ: behålla switchen, eller flytta priserna till data i appsettings eller en tabell.
+
+Viktigast:
+- Ett interface, en klass per variant som implementerar det. Felet med ett interface per variant har återkommit tre gånger.
+- Factory väljer strategi när avgiften ska räknas, utifrån medlemstypen som sparats på kontot. Kontot sparar bara typen som data.
+- Ett bortvalt alternativ behöver ett skäl, inte bara ett namn.
+- VG-nyans: student, pensionär och vanlig skiljer sig bara i ett tal och passar som data. Företag räknar från ett annat pris och är logik. En blandning är möjlig.
+
+Status: G efter andra försöket. För VG saknas skälen till bortvalen.
+
 ### Att ta med mig
 
 Säg vad i .NET som gör jobbet, med namn. Och håll isär vad ett skydd faktiskt skyddar mot.
