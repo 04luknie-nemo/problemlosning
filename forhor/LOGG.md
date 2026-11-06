@@ -71,3 +71,61 @@ Jag kan mönstren. Det som skiljer G från VG är att skriva ut motiveringen i h
 ### Att ta med mig
 
 Använd begreppen exakt. Ett rätt begrepp med fel betydelse kostar mer än att skriva förklaringen med egna ord.
+
+## 2026-11-06
+
+### Fråga 1: Vilka mönster är inbyggda i C# och .NET i dag?
+
+**Mitt slutsvar:**
+- Singleton ersätts av AddSingleton i containern.
+- Repository: i DbSet<T> finns metoder från EF för att få ut data, utan att bry sig om vilken databas eller fil datan ligger i.
+- Unit of Work: samspelar med Repository och ser via DbContext till att varje förändring samlas ihop och körs som en transaktion. Misslyckas någon bryts transaktionen, eftersom vi inte vill ha halvfärdiga operationer när SaveAsync körs.
+- Observer: ett subject skickar ut event till prenumeranter som övervakar subjektet. Subjektet bryr sig inte om vem som lyssnar. Event och IObservable<T> ersätter mönstret.
+
+**Feedback:**
+- Namnge det i .NET som gör jobbet: DbSet<T>, DbContext, event. Utan namnen besvaras inte frågan.
+- Det är event som gör Observer inbyggt, inte tvärtom.
+- Det heter Unit of Work.
+- EF Core använder en provider per databas. Det är providern som gör databasen osynlig.
+
+### Fråga 2: Vilka delar av C# gör det enkelt att följa mönster?
+
+**Mitt svar:** Lambdas och Func gör Strategy enklare. Event gör Observer inbyggt i språket.
+
+**Feedback:** Räcker för G. För VG: switch-uttryck och pattern matching kan ersätta State i enkla fall, och interfaces med DI gör Strategy och Factory lätta att byta.
+
+### Fråga 3: Vad handlar creational, structural och behavioural om?
+
+**Mitt första svar:** Creational handlar om hur objekt skapas, till exempel Factory. Structural förklarades med Repository som "hur du skapar fabriken". Behavioural med Observer som en generator som försörjer maskiner med ström.
+
+**Mitt andra svar:** Creational handlar om hur objekt skapas. Structural handlar om hur objekten passar ihop. Behavioural handlar om hur objekten samarbetar under körning. Exemplen var otydliga.
+
+**Feedback:**
+- Definitionerna i andra svaret är rätt.
+- "Hur du skapar fabriken" är creational igen. Structural handlar om sammansättning.
+- "Dör generatorn så dör maskinerna" är ett beroende. I Observer skickar subjektet ett meddelande och varje lyssnare bestämmer själv hur den reagerar.
+- Kategorierna är inte steg i en ordning. De svarar på tre olika frågor om samma kod. Adapter finns just för att något redan är byggt utan att passa.
+
+### Sortering av mönster
+
+- Kan förklara: Factory, Builder, Observer, Repository, Unit of Work
+- Känner igen: Singleton, Strategy, State, Adapter, Proxy
+- Okänt: Abstract Factory, Chain of Responsibility, Command, Composite, Decorator, Facade, Template Method
+
+### Fråga 4: Singleton
+
+**Mitt första svar:** Problemet är att flera ställen har ett beroende till något och kan ändra dess data. Lösningen är att konfigurera en instans och låta andra använda just den.
+
+**Mitt andra svar:** Problemet är något som bara ska finnas en av men som många behöver. Lösningen är privat konstruktor och en instans. I modern .NET sköts det av AddSingleton. Fel när man vill slippa skicka in ett beroende, men den meningen förstod jag inte.
+
+**Mitt slutsvar:** One source of truth. Flera behöver något, men det de behöver ska vara unikt. Ett ordernummer är unikt. Om skapandet av ordernummer låg på flera ställen, och databasen inte stoppar dubbletter, kunde samma nummer skapas två gånger. Gammal lösning: privat konstruktor så att new Settings() inte kan köras, och private set så att värdena inte ändras utifrån på den enda instansen. Modern .NET sköter det med AddSingleton i DI-containern. Fel om man behöver fler av något, eller använder Singleton för att dölja ett beroende så att det inte syns utifrån.
+
+**Feedback:**
+- Privat konstruktor hindrar en andra instans. private set hindrar ändringar. Två skydd för två problem.
+- Klasserna hämtar inte instansen själva. Containern skickar in den i konstruktorn.
+- AddSingleton ersätter den privata konstruktorn och Instance, men inte private set.
+- Slutsvaret räcker för G. Ordernumret är ett bra eget exempel.
+
+### Att ta med mig
+
+Säg vad i .NET som gör jobbet, med namn. Och håll isär vad ett skydd faktiskt skyddar mot.
