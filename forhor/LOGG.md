@@ -128,6 +128,18 @@ Viktigast:
 
 Status: G efter andra försöket. För VG saknas skälen till bortvalen.
 
+### Builder: resebyråns paketresor
+
+Diskuterat: en resa har destination och datum, resten är valfritt. Hyrbil kräver körkort, hotell kräver antal nätter, och utflykterna kan vara flera. Signalen är en lång konstruktor där strängar kan byta plats och null och true inte säger något. Valet blev Builder, eftersom reglerna gäller flera fält och resan byggs i steg. Alternativet med namngivna parametrar, required och nullable valdes bort.
+
+Viktigast:
+- Svara på fallet, inte allmänt. Första försöket beskrev mönstret men fattade inget beslut.
+- Med object initializers körs konstruktorn innan egenskaperna sätts, så den kan inte kontrollera regler mellan fält. Build() kan, eftersom alla värden finns där.
+- required sätts på egenskaper, inte på parametrar.
+- Skälet till ett bortval ska säga varför, inte bara att det inte räcker.
+
+Status: G efter andra försöket. För VG saknas skälet till bortvalet, när Builder vore overkill och var reglerna kontrolleras.
+
 ### Att ta med mig
 
 Säg vad i .NET som gör jobbet, med namn. Och håll isär vad ett skydd faktiskt skyddar mot.
