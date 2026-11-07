@@ -140,6 +140,18 @@ Viktigast:
 
 Status: G efter andra försöket. För VG saknas skälet till bortvalet, när Builder vore overkill och var reglerna kontrolleras.
 
+### Factory: vårdcentralens påminnelser
+
+Diskuterat: påminnelser skickas via sms, e-post eller Kivra, och samma if-kedja som skapar sändaren finns på fyra ställen, i BookingService och ReminderJob. Valet blev en Simple Factory. Factoryn får API-nyckel, SMTP-server och certifikat i sin konstruktor, och Create(kanal) returnerar en INotificationSender. Bortvalt: att flytta if-kedjan till en metod i BookingService, eftersom ReminderJob också behöver den och då skulle bero på en bokningstjänst.
+
+Viktigast:
+- Factoryn implementerar inte INotificationSender. Den returnerar en. Interfacet efter kolonet på klassraden betyder att implementera, interfacet före metodnamnet är returtypen.
+- Factoryns beroenden kommer via konstruktorn, så att bara factoryn känner till nycklarna.
+- Simple Factory följer inte Open/Closed helt: en ny kanal är en ny rad i switchen, men på ett ställe i stället för fyra. Det är en avvägning, inte ett misslyckande.
+- Alternativet glider över i mönstret när problemet växer: en delad metod i en egen klass som håller nycklarna är en factory.
+
+Status: G, i mindre steg över två dagar. Nära VG, eftersom bortvalet motiverades och Open/Closed-avvägningen kom från mig själv.
+
 ### Att ta med mig
 
 Säg vad i .NET som gör jobbet, med namn. Och håll isär vad ett skydd faktiskt skyddar mot.
