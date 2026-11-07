@@ -152,6 +152,19 @@ Viktigast:
 
 Status: G, i mindre steg över två dagar. Nära VG, eftersom bortvalet motiverades och Open/Closed-avvägningen kom från mig själv.
 
+### Observer: webbshopens orderflöde
+
+Diskuterat: OrderService.PlaceOrder anropar mejl, lager, statistik och packning direkt, och bonuspoäng och sms ska läggas till. Valet blev Observer: ordern meddelar att den finns, och varje lyssnare gör sin sak. Bortvalt: direkta anrop, som är lätta att följa vid felsökning men kräver ändringar i PlaceOrder för varje ny funktion. Sparande och lagerminskning ska inte vara lyssnare, eftersom de måste lyckas tillsammans.
+
+Viktigast:
+- En klass per lyssnare, inte per händelse. Händelsen är en: en order har lagts.
+- Lyssnarna kan injiceras som IEnumerable<IOrderObserver> och registreras i Program.cs.
+- Observer gör flödet indirekt och svårare att följa. Det är priset för lös koppling.
+- Det som måste lyckas tillsammans hör till Unit of Work, inte till Observer. Lyssnare passar för sidoeffekter som får misslyckas var för sig.
+- Kastar en lyssnare stoppar foreach-loopen de övriga. Varje anrop behöver try/catch och loggning.
+
+Status: G, nära VG. Kopplingen till Unit of Work kom från mig själv.
+
 ### Att ta med mig
 
 Säg vad i .NET som gör jobbet, med namn. Och håll isär vad ett skydd faktiskt skyddar mot.
