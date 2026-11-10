@@ -168,3 +168,40 @@ Status: G, nära VG. Kopplingen till Unit of Work kom från mig själv.
 ### Att ta med mig
 
 Säg vad i .NET som gör jobbet, med namn. Och håll isär vad ett skydd faktiskt skyddar mot.
+
+## 2026-11-10
+
+### Systemarkitektur kontra systemdesign
+
+Diskuterat: arkitektur är strukturen, med lager och beroenden. Systemdesign är steget upp: hur tjänster, data och infrastruktur hänger ihop så att helheten klarar riktiga användare, med avvägningar som går att motivera.
+
+Viktigast:
+- Arkitektur gäller inte bara koden, utan även lager och beroenden mellan projekt.
+- Systemdesign omfattar infrastruktur som cache, köer och lastbalansering.
+- Begreppen överlappar, och läraren antyder att det inte finns ett exakt svar.
+
+Status: G.
+
+### Var börjar jag läsa i ett befintligt projekt?
+
+Diskuterat: följ en funktion hela vägen, till exempel att lägga en order, från frontend till API och vidare in i backend.
+
+Viktigast: börja med README och hur projektet körs, sedan Program.cs och projektreferenserna, innan flödet följs.
+
+Status: G.
+
+### Veckans fokusområden
+
+Vecka 45 täckte systemperspektiv, god design och code smells, SOLID, designmönster, arkitektur och systemdesign. Att stärka: mönster i kod och att orientera mig bland lösningar.
+
+### Toolbox-rocket: interfaces och everyday-scenarios
+
+Diskuterat: översikten i toolbox-rocket visar att nästan alla mönster bygger på interfaces. Programmera mot ett interface, inte mot en implementation. Builder och Singleton är undantag.
+
+Sex scenarier: 2 av 6 rätt (Strategy och Observer). Rätt svar: 1 Strategy, 2 Decorator, 3 Observer, 4 Adapter, 5 Builder, 6 Dependency Injection.
+
+Viktigast:
+- Nyckelorden pekar ut mönstret: varianter av samma sak, runt varje anrop, när något händer, tredjeparts-SDK, många valfria, skapar själv.
+- Decorator har samma interface som det den lindar in och lägger till beteende. Adapter byter interface.
+
+Status: Decorator, Adapter och Dependency Injection behöver övas mer.
