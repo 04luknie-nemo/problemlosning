@@ -227,3 +227,16 @@ Viktigast:
 - Horisontell skalning är fler servrar. Vertikal är en större server, som har ett tak.
 
 Status: G på de tre. Övriga begrepp är nya och värda att repetera.
+
+### Repository och Unit of Work: bibliotekets utlåning
+
+Diskuterat: LoanService använder DbContext direkt. Frågan efter en tillgänglig bok finns i tre services, testerna kräver databas, och tre SaveChanges gjorde att en krasch lämnade ett lån utan att boken markerades. Repository löser dupliceringen och testerna, Unit of Work löser kraschen. Lösningen är ett SaveChanges sist och ett IBookRepository med GetAvailableBook. Valet blev ett eget repository, för att kunna testa flödet och hålla dataåtkomsten utanför affärslogiken.
+
+Viktigast:
+- Tre SaveChanges var själva buggen. DbContext är redan en Unit of Work, så ett anrop sist räcker.
+- Ett eget repository ger testbarhet och samlar frågorna, men kostar ett extra lager.
+- Bortvalt ska nämnas uttryckligen: att använda DbSet direkt, som också går att testa med SQLite i minnet.
+- Ett generiskt repository som bara skickar vidare till EF Core är ett känt antimönster.
+- Overkill när operationerna är få och inte upprepas.
+
+Status: G, nära VG. Kan förklara-listan är nu kontrollerad i sin helhet.
