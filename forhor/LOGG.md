@@ -205,3 +205,25 @@ Viktigast:
 - Decorator har samma interface som det den lindar in och lägger till beteende. Adapter byter interface.
 
 Status: Decorator, Adapter och Dependency Injection behöver övas mer.
+
+### Arbetsgången i sju steg: LIA-appen för alla YH-skolor
+
+Diskuterat: stegen användes på LIA-matchningsappen. Krav med inloggning, endpoints för användare, företag och matchningar, och datamodellen User, Workplace och UserWorkplace. Den svåra delen är toppen vid terminsstart, när många matchar samtidigt. Valen blev att cacha företagslistan, att matcha när profilen sparas och att behålla ett API.
+
+Viktigast:
+- Lasten ska uppskattas med siffror. Ungefär 20 000 användare, och systemet är läsintensivt.
+- Services, repositories och projekt är arkitekturen inne i API:t. Systemdesign ritar de stora delarna: klient, API, databas och cache.
+- En avvägning måste säga vad som ges upp. Cachen visar gammal data tills den töms. Matchning vid sparning blir inaktuell när företag läggs till. Ett API kan inte skala matchningen för sig.
+
+Status: G. För VG saknas priset för varje val.
+
+### Begrepp i systemdesign
+
+Diskuterat: alla fjorton begrepp i lärarens tabell förklarades med exempel från LIA-appen. Jag förklarade själv cache, stateless service och horisontell skalning.
+
+Viktigast:
+- Cache är en kopia av data som är långsam att hämta. Det svåra är invalidering.
+- Stateless betyder att inget sparas i minnet mellan anropen. Det är det som gör horisontell skalning möjlig.
+- Horisontell skalning är fler servrar. Vertikal är en större server, som har ett tak.
+
+Status: G på de tre. Övriga begrepp är nya och värda att repetera.
