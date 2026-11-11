@@ -196,12 +196,48 @@ const TRACKS = [
       ]}]}
     ]
   },
-  { id: "v46", tab: "Vecka 46", dates: "9–13 nov", title: "Vecka 46", lead: "9–13 nov. Veckodokumentet läggs in när det finns.", days: [
+  {
+    id: "v46", tab: "Vecka 46", dates: "9–13 nov",
+    title: "Vecka 46: system, designmönster och stor kodbas",
+    lead: "Måndagen ställdes in. Onsdag och torsdag i Aulan. Allt material från vecka 45 fortsätter den här veckan.",
+    days: [
+      { title: "Måndag 9 nov · Inställd", groups: [{ items: [
+        { id: "v46-mo-eget", text: "Eget arbete med kursmaterialet. Läraren var sjuk, och timmarna tas igen senare." }
+      ]}]},
+      { title: "Tisdag 10 nov · Eget arbete", groups: [{ items: [
+        { id: "v46-ti-rep", text: "Repetera veckodokumentet för vecka 45 och jobba med övningarna." },
+        { id: "v46-ti-fokus", text: "Formulera fokusområden och vad jag behöver stärka." }
+      ]}]},
+      { title: "Onsdag 11 nov · Aulan", groups: [
+        { label: "Repetition och veckans områden", items: [
+          { id: "v46-on-rep", text: "Repetition av vecka 45: kodläsning, mappträd, toolbox-rocket och Ekosystemet." },
+          { id: "v46-on-omraden", text: "Veckans områden: system, designmönster och stor kodbas." },
+          { id: "v46-on-bandage", text: "Veckans övningsrepo: bandage-castle.", link: "https://github.com/niklas-mardby/bandage-castle" }
+        ]},
+        { label: "Förvirrad när du läser ny kod?", items: [
+          { id: "v46-on-tre", text: "Tre orsaker till förvirring: brist på kunskap (långtidsminne), information (korttidsminne) och processorkraft (arbetsminne)." },
+          { id: "v46-on-fraga", text: "Sist jag förvirrades av kod: vilken av de tre var det? Diskutera med en bänkgranne.", pair: true },
+          { id: "v46-on-bok", text: "The Programmer's Brain: hur kognition påverkar kodläsning.", link: "https://yoan-thirion.gitbook.io/knowledge-base/software-craftsmanship/the-programmers-brain" },
+          { id: "v46-on-nav", text: "Navigera i koden när svaret står någon annanstans: Go to Definition och Find All References." },
+          { id: "v46-on-anteckna", text: "Anteckna det jag kommit fram till efter detektivarbetet." },
+          { id: "v46-on-kogref", text: "Kognitiv refaktorering: gör temporära ändringar för att förstå, med git stash och git restore som skyddsnät." },
+          { id: "v46-on-graf", text: "Rita en beroendegraf: en ruta per funktion, klass eller modul, och pilar för vem som använder vem." },
+          { id: "v46-on-chunking", text: "Chunking: varför experter ser mönster, och öva på att se dem själv." }
+        ]}
+      ]},
+      { title: "Torsdag 12 nov · Aulan", groups: [{ items: [
+        { id: "v46-to-lektion", text: "Lektion 9–16 i Aulan. Innehållet läggs in när det finns." }
+      ]}]},
+      { title: "Fredag 13 nov · Eget arbete", groups: [{ items: [
+        { id: "v46-fr-rep", text: "Repetera veckodokumentet och jobba med övningarna." },
+        { id: "v46-fr-fokus", text: "Formulera veckans fokusområden och vad jag behöver stärka." }
+      ]}]},
       { title: "Projektet Transportfactory", groups: [{ items: [
         { id: "v45-pr-beslut", text: "Första posten i docs/BESLUT.md: .NET 10 och Godot.", link: "https://github.com/04luknie-nemo/Transportfactory/blob/main/docs/BESLUT.md" },
         { id: "v45-pr-fas1", text: "Issue #2, Fas 1: grunden.", link: "https://github.com/04luknie-nemo/Transportfactory/issues/2" }
       ]}]}
-    ] },
+    ]
+  },
   { id: "v47", tab: "Vecka 47", dates: "16–20 nov", title: "Vecka 47", lead: "", days: [] },
   { id: "v48", tab: "Vecka 48", dates: "23–27 nov", title: "Vecka 48", lead: "", days: [] },
   {
