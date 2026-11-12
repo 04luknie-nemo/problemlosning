@@ -230,11 +230,31 @@ const TRACKS = [
           { id: "v46-on-anteckna", text: "Anteckna det jag kommit fram till efter detektivarbetet." },
           { id: "v46-on-kogref", text: "Kognitiv refaktorering: gör temporära ändringar för att förstå, med git stash och git restore som skyddsnät." },
           { id: "v46-on-graf", text: "Rita en beroendegraf: en ruta per funktion, klass eller modul, och pilar för vem som använder vem." },
-          { id: "v46-on-chunking", text: "Chunking: varför experter ser mönster, och öva på att se dem själv." }
+          { id: "v46-on-chunking", text: "Chunking: varför experter ser mönster, och öva på att se dem själv." },
+          { id: "v46-on-beacons", text: "Beacons: små detaljer som säger mycket om helheten, som ett namn som isOverdue eller ett async. Var försiktig med antaganden: validateSomething kan göra mer än att validera." }
+        ]},
+        { label: "Naur: programmering som teoribygge", items: [
+          { id: "v46-on-naur", text: "Peter Naur (1985): det verkliga resultatet av programmering är en teori i programmerarnas huvuden, inte koden. Koden visar vad, inte varför." },
+          { id: "v46-on-naur-fraga", text: "Om jag slutade på ett jobb i morgon, vad skulle min efterträdare inte förstå bara från koden?" }
+        ]},
+        { label: "First contact: första dagen i en ny kodbas", items: [
+          { id: "v46-on-first", text: "Vad gör jag första dagen? Sätt upp repot, starta appen och använd den, läs README, titta på paket, dokumentation och mappstruktur, följ en funktion genom hela projektet." },
+          { id: "v46-on-perspektiv", text: "Växla perspektiv: börja i ett klick, top-down eller bottom-up, eller läs all kod i en timme." },
+          { id: "v46-on-intervju", text: "Intervju och demo med någon som kan systemet. Skriv ner mina frågor." },
+          { id: "v46-on-start", text: "Hitta startpunkterna: vad händer vid npm run dev? Jobba mig framåt därifrån." }
+        ]},
+        { label: "Git-arkeologi", items: [
+          { id: "v46-on-gitlog", text: "git log --oneline -- fil och git log -p --follow -- fil: vilka commits har rört filen, och vad ändrades?" },
+          { id: "v46-on-blame", text: "git blame, sök i historiken med git log -S \"text\", och git bisect för att hitta när ett fel kom in." },
+          { id: "v46-on-commits", text: "Läs commit-meddelandena. De berättar varför, inte bara vad." }
+        ]},
+        { label: "Eftermiddag", items: [
+          { id: "v46-on-fork", text: "Forka bandage-castle, installera och starta det. Bekanta dig med repot med förmiddagens strategier.", link: "https://github.com/niklas-mardby/bandage-castle" }
         ]}
       ]},
       { title: "Torsdag 12 nov · Aulan", groups: [{ items: [
-        { id: "v46-to-lektion", text: "Lektion 9–16 i Aulan. Innehållet läggs in när det finns." }
+        { id: "v46-to-fm", text: "Förmiddag: föreläsning på veckans tema." },
+        { id: "v46-to-em", text: "Eftermiddag: arbete med bandage-castle." }
       ]}]},
       { title: "Fredag 13 nov · Eget arbete", groups: [{ items: [
         { id: "v46-fr-rep", text: "Repetera veckodokumentet och jobba med övningarna." },
