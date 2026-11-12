@@ -15,4 +15,4 @@ Svaren är sammanfattade, inte kopierade ordagrant. Förhören finns utförligar
 | [2026-11-09](2026-11-09.md) | 46 | LIA-sökande, kodläsning, toolbox-rocket, granskning av LIA-appen |
 | [2026-11-10](2026-11-10.md) | 46 | Systemdesign, begrepp, Repository och Unit of Work klart |
 | [2026-11-11](2026-11-11.md) | 46 | Bandage-castle, guiden Röda tråden, kursplanen |
-| [2026-11-12](2026-11-12.md) | 46 | Föreläsning, first contact i bandage-castle, kursen i tre frågor |
+| [2026-11-12](2026-11-12.md) | 46 | Bandage-castle 1.2 till 1.6, datumbuggen, lateDays, git-arkeologi, DeepWiki |
