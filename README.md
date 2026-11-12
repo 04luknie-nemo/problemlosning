@@ -14,6 +14,7 @@ Jag satsar på VG, för att det är där jag lär mig mest. Skillnaden mellan G 
 |---|---|
 | `att-tanka-i-system/` | Egna sammanfattningar av kapitlet Att tänka i system |
 | `monster/` | En fil per designmönster: mina svar på övningarna och egna exempel |
+| `dagbok/` | En fil per dag: vad jag gjorde, mina svar i sammanfattning och lärdomar |
 | `forhor/` | Logg över förhör med AI, med mina svar och feedbacken |
 | `seminarier/` | Förberedelser inför seminarier och case |
 | `framsteg/` | Sida där jag bockar av veckodokumenten och wikin: [öppna sidan](https://claude.ai/artifact/PiEqhJRqYTpA64h7NJ3BUY) |
