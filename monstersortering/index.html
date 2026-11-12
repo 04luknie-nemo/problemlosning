@@ -1,0 +1,269 @@
+<title>Mönstersortering</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fyra kolumner (osorterade + tre nivåer) som staplas på mobil. Kort flyttas med dra och släpp eller tryck-tryck. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --fg: #16202a;
+  --muted: #5b6875;
+  --line: #d9dfe5;
+  --accent: #1f5fa8;
+  --accent-soft: #e3edf8;
+  --cre: #7a4fb3;
+  --str: #b46a1e;
+  --beh: #2c7a6b;
+  --good: #2c7a4b;
+  --good-soft: #e2f1e8;
+  --mid: #9a6b00;
+  --mid-soft: #f7ecd2;
+  --low: #a1452f;
+  --low-soft: #f6e3de;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161b; --surface: #182029; --fg: #e5ebf0; --muted: #94a2af; --line: #2a3541;
+    --accent: #7fb2ea; --accent-soft: #1d2d40;
+    --cre: #b896e6; --str: #e3a35e; --beh: #6fc7b5;
+    --good: #6fcf97; --good-soft: #17301f; --mid: #e3bf5c; --mid-soft: #33290f; --low: #ef8f78; --low-soft: #3a1f19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161b; --surface: #182029; --fg: #e5ebf0; --muted: #94a2af; --line: #2a3541;
+  --accent: #7fb2ea; --accent-soft: #1d2d40;
+  --cre: #b896e6; --str: #e3a35e; --beh: #6fc7b5;
+  --good: #6fcf97; --good-soft: #17301f; --mid: #e3bf5c; --mid-soft: #33290f; --low: #ef8f78; --low-soft: #3a1f19;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 500 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(28px, 5vw, 38px)/1.1 var(--font-display); margin: 0; }
+.lead { margin: 0; color: var(--muted); max-width: 70ch; }
+.status { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+@media (max-width: 980px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .board { grid-template-columns: 1fr; } }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.col.target { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.col-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 10px 10px 0 0; }
+.col[data-col="kan"] .col-head { border-top-color: var(--good); }
+.col[data-col="kanner"] .col-head { border-top-color: var(--mid); }
+.col[data-col="okant"] .col-head { border-top-color: var(--low); }
+.col-head h2 { font: 700 17px/1.2 var(--font-display); margin: 0; }
+.col-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.count { font: 500 13px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.list { display: grid; gap: 8px; padding: 10px; min-height: 120px; align-content: start; }
+.empty { font-size: 13px; color: var(--muted); padding: 8px 4px; }
+.card {
+  display: grid; gap: 4px; text-align: left; width: 100%;
+  font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 12px; cursor: grab;
+}
+.card:hover { border-color: var(--muted); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.card.dragging { opacity: .45; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.name { font-weight: 600; }
+.cat { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+.cat.cre { color: var(--cre); } .cat.str { color: var(--str); } .cat.beh { color: var(--beh); }
+.analogy { font-size: 13px; color: var(--muted); }
+.movebar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; font-size: 14px; }
+.movebar[hidden] { display: none; }
+.movebar button { font: 500 13px var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.movebar button:hover { border-color: var(--fg); }
+.movebar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font: 500 13px var(--font-mono); padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.pill.kan { background: var(--good-soft); color: var(--good); }
+.pill.kanner { background: var(--mid-soft); color: var(--mid); }
+.pill.okant { background: var(--low-soft); color: var(--low); }
+.pill.osort { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Problemlösning · vecka 45 · lärarens mönsterlista</div>
+    <h1>Mönstersortering</h1>
+    <p class="lead">Dra varje mönster till den kolumn som stämmer. På mobilen trycker du på ett kort och väljer sedan kolumn. Var ärlig: listan styr vad du läser härnäst.</p>
+    <div class="summary" id="summary"></div>
+    <div class="status" id="status" role="status">Sorteringen sparas i den här webbläsaren.</div>
+  </header>
+
+  <div class="movebar" id="movebar" hidden>
+    <span id="movebar-label"></span>
+    <button type="button" data-to="kan">Kan förklara</button>
+    <button type="button" data-to="kanner">Känner igen</button>
+    <button type="button" data-to="okant">Okänt</button>
+    <button type="button" data-to="osort">Tillbaka till osorterade</button>
+    <button type="button" id="movebar-cancel">Avbryt</button>
+  </div>
+
+  <div class="board" id="board"></div>
+
+  <footer>Kan förklara: du vet vilket problem mönstret löser och kan ge ett eget exempel. Känner igen: du har hört namnet och vet ungefär vad det gör. Okänt: du vet inte. Analogierna hjälper dig minnas, men på en tenta behöver du kunna säga vilket problem i koden mönstret löser.</footer>
+</div>
+
+<script>
+(function () {
+  const PATTERNS = [
+    { id: "factory", name: "Factory", cat: "cre", a: "Du beställer en kaffe. Baristan bestämmer hur den görs." },
+    { id: "builder", name: "Builder", cat: "cre", a: "En hamburgare byggs steg för steg: bröd, kött, ost, inga lökar." },
+    { id: "singleton", name: "Singleton", cat: "cre", a: "Ett land har en riksbank. Det får inte finnas två." },
+    { id: "abstract-factory", name: "Abstract Factory", cat: "cre", a: "En IKEA-serie där säng, byrå och nattduksbord passar ihop." },
+    { id: "adapter", name: "Adapter", cat: "str", a: "En reseadapter gör att laddaren passar i ett utländskt uttag." },
+    { id: "decorator", name: "Decorator", cat: "str", a: "Mobilen får skal, skärmskydd och kortplånbok. Mobilen är densamma under." },
+    { id: "proxy", name: "Proxy", cat: "str", a: "En receptionist som svarar, låter dig vänta eller släpper in dig till chefen." },
+    { id: "facade", name: "Facade", cat: "str", a: "En knapp på fjärrkontrollen startar tv, högtalare och spelare." },
+    { id: "repository", name: "Repository", cat: "str", a: "Ett bibliotek: du ber om en titel och slipper veta hur hyllorna ser ut." },
+    { id: "unit-of-work", name: "Unit of Work", cat: "str", a: "En kundvagn på nätet. Allt köps vid betalningen, eller inget alls." },
+    { id: "composite", name: "Composite", cat: "str", a: "En mapp med filer och mappar. Storleken räknas ihop hur djupt det än går." },
+    { id: "strategy", name: "Strategy", cat: "beh", a: "GPS:en räknar snabbaste, kortaste eller utan motorväg." },
+    { id: "observer", name: "Observer", cat: "beh", a: "Ett nyhetsbrev skickas till alla som anmält sig." },
+    { id: "command", name: "Command", cat: "beh", a: "En beställningslapp på restaurang: köas, utförs eller stryks." },
+    { id: "state", name: "State", cat: "beh", a: "Ett trafikljus beter sig olika vid rött, gult och grönt." },
+    { id: "template-method", name: "Template Method", cat: "beh", a: "Ett bullrecept med fasta steg, där bara fyllningen byts." },
+    { id: "chain", name: "Chain of Responsibility", cat: "beh", a: "Kundtjänst: bot, sedan handläggare, sedan specialist." }
+  ];
+  const CAT = { cre: "Creational", str: "Structural", beh: "Behavioural" };
+  const COLS = [
+    { id: "osort", title: "Osorterade", hint: "Börja här" },
+    { id: "kan", title: "Kan förklara", hint: "Problem och eget exempel" },
+    { id: "kanner", title: "Känner igen", hint: "Vet ungefär vad det gör" },
+    { id: "okant", title: "Okänt", hint: "Läs om dessa först" }
+  ];
+  const VALID = new Set(COLS.map(c => c.id));
+  const LS = "monstersortering-place";
+
+  let place = {};
+  try { place = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { place = {}; }
+  let selected = null;
+  let db = null, ref = null, docExists = false, readOnly = false;
+  let chain = Promise.resolve();
+
+  const $ = id => document.getElementById(id);
+  const colOf = id => VALID.has(place[id]) ? place[id] : "osort";
+
+  function render() {
+    const board = $("board");
+    board.innerHTML = "";
+    COLS.forEach(c => {
+      const items = PATTERNS.filter(p => colOf(p.id) === c.id);
+      const col = document.createElement("section");
+      col.className = "col"; col.dataset.col = c.id;
+      const head = document.createElement("div"); head.className = "col-head";
+      const t = document.createElement("div");
+      const h = document.createElement("h2"); h.textContent = c.title;
+      const p = document.createElement("p"); p.textContent = c.hint;
+      t.append(h, p);
+      const n = document.createElement("span"); n.className = "count"; n.textContent = items.length;
+      head.append(t, n);
+      const list = document.createElement("div"); list.className = "list";
+      if (!items.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = "Släpp ett mönster här."; list.append(e); }
+      items.forEach(pt => list.append(card(pt)));
+      col.append(head, list);
+      col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("target"); });
+      col.addEventListener("dragleave", e => { if (!col.contains(e.relatedTarget)) col.classList.remove("target"); });
+      col.addEventListener("drop", e => { e.preventDefault(); col.classList.remove("target"); const id = e.dataTransfer.getData("text/plain"); if (id) move(id, c.id); });
+      board.append(col);
+    });
+    renderSummary();
+  }
+
+  function card(pt) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "card" + (selected === pt.id ? " selected" : ""); b.id = "card-" + pt.id;
+    b.draggable = !readOnly;
+    const top = document.createElement("div"); top.className = "card-top";
+    const nm = document.createElement("span"); nm.className = "name"; nm.textContent = pt.name;
+    const ct = document.createElement("span"); ct.className = "cat " + pt.cat; ct.textContent = CAT[pt.cat];
+    top.append(nm, ct);
+    const an = document.createElement("span"); an.className = "analogy"; an.textContent = pt.a;
+    b.append(top, an);
+    b.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", pt.id); e.dataTransfer.effectAllowed = "move"; b.classList.add("dragging"); });
+    b.addEventListener("dragend", () => b.classList.remove("dragging"));
+    b.addEventListener("click", () => {
+      if (readOnly) return;
+      selected = selected === pt.id ? null : pt.id;
+      showMovebar(); render();
+    });
+    return b;
+  }
+
+  function showMovebar() {
+    const bar = $("movebar");
+    if (!selected) { bar.hidden = true; return; }
+    const pt = PATTERNS.find(p => p.id === selected);
+    $("movebar-label").textContent = "Flytta " + pt.name + " till:";
+    bar.hidden = false;
+  }
+  $("movebar").addEventListener("click", e => {
+    const to = e.target.dataset && e.target.dataset.to;
+    if (to && selected) { move(selected, to); }
+    if (e.target.id === "movebar-cancel") { selected = null; showMovebar(); render(); }
+  });
+
+  function renderSummary() {
+    const s = $("summary"); s.innerHTML = "";
+    [["kan", "Kan förklara"], ["kanner", "Känner igen"], ["okant", "Okänt"], ["osort", "Osorterade"]].forEach(([id, label]) => {
+      const n = PATTERNS.filter(p => colOf(p.id) === id).length;
+      const pill = document.createElement("span"); pill.className = "pill " + id; pill.textContent = label + " " + n;
+      s.append(pill);
+    });
+  }
+
+  function move(id, to) {
+    if (readOnly || !VALID.has(to)) return;
+    place = Object.assign({}, place, { [id]: to });
+    try { localStorage.setItem(LS, JSON.stringify(place)); } catch (e) {}
+    selected = null; showMovebar(); render();
+    const card = document.getElementById("card-" + id); if (card) card.focus();
+    if (!ref) return;
+    chain = chain.then(async () => {
+      if (docExists) await ref.update({ place: { [id]: to } });
+      else { await ref.set({ place: Object.assign({}, place) }); docExists = true; }
+    }).catch(err => {
+      if (err && err.code === "invalid_argument") { readOnly = true; $("status").textContent = "Du kan se sorteringen men inte ändra den."; render(); }
+      else $("status").textContent = "Flytten kunde inte sparas. Försök igen om en stund.";
+    });
+  }
+
+  render();
+
+  (async () => {
+    if (!window.claude || !window.claude.use) return;
+    try { db = await window.claude.use("db"); } catch (e) { db = null; }
+    if (!db) return;
+    ref = db.doc("sortering/main");
+    $("status").textContent = "Hämtar din sortering…";
+    const timer = setTimeout(() => { $("status").textContent = "Sorteringen går inte att nå just nu. Det du ser kan vara inaktuellt."; }, 10000);
+    ref.onSnapshot(snap => {
+      docExists = snap.exists;
+      const d = snap.exists ? snap.data() : null;
+      place = Object.assign({}, (d && d.place) || {});
+      try { localStorage.setItem(LS, JSON.stringify(place)); } catch (e) {}
+      if (!snap.metadata.fromCache) { clearTimeout(timer); $("status").textContent = readOnly ? "Du kan se sorteringen men inte ändra den." : "Sorteringen sparas och syns på alla dina enheter."; }
+      render();
+    }, err => {
+      clearTimeout(timer);
+      $("status").textContent = err && err.code === "revoked" ? "Sidan har inte längre tillgång till sorteringen." : "Sorteringen kunde inte hämtas. Ladda om sidan senare.";
+    });
+  })();
+})();
+</script>

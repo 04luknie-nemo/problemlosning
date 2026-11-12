@@ -29,7 +29,7 @@ Ett förhör går till som ett seminarium:
    4. När mitt val vore overkill eller fel.
 3. AI-assistenten ger feedback per punkt: vad som är rätt, vad som är fel och varför, och vilka följdfrågor en examinator skulle ställa.
 4. Jag skriver om svaret. Först efter mitt andra försök får AI-assistenten visa ett exempel på ett fullständigt svar att jämföra med.
-5. Förhöret loggas i `forhor/LOGG.md` med frågan, mina svar och den viktigaste feedbacken.
+5. Förhöret loggas i `forhor/LOGG.md` som en sammanfattning: vad som diskuterades, den viktigaste feedbacken och om svaret räcker för G eller VG. Mina meddelanden kopieras inte in ordagrant.
 
 Feedbacken ska vara ärlig. Om ett svar räcker för G men inte för VG, säg det och säg vad som saknas.
 
