@@ -24,6 +24,10 @@ Jag satsar på VG, för att det är där jag lär mig mest. Skillnaden mellan G 
 
 Mönstren och felsökningen tillämpas i mina egna projekt. I [Bunkerbyn](https://github.com/04luknie-nemo/Bunkerbyn) finns designbeslut i `docs/BESLUT.md` och felsökning i `docs/FELSOKNING.md`. Här kan jag länka dit som exempel.
 
+## Bandage-castle
+
+Mina svar på lärarens övningar i Bandage Castle ligger i min fork, inte här: [lukas-bandage-castle/ovnings_svar](https://github.com/04luknie-nemo/lukas-bandage-castle/tree/main/ovnings_svar). En fil per övning, till exempel 1.2.
+
 ## Arbetssätt med AI
 
 Se [AGENTS.md](AGENTS.md).
