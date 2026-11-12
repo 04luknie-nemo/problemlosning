@@ -113,6 +113,47 @@ const w = t => WIKI + encodeURIComponent(t.replace(/ /g, "_"));
 
 const TRACKS = [
   {
+    id: "moment", tab: "Kursens moment", dates: "1 till 5",
+    title: "Kursens fem moment",
+    lead: "Kursplanens fem moment i ordning. Vecka 45 tog moment 1 och halva moment 5, vecka 46 tog moment 4. Kvar: moment 2, 3 och resten av 5.",
+    days: [
+      { title: "1. Designmönster · vecka 45", groups: [{ items: [
+        { id: "m1-vad", text: "Vad designmönster är, varför de finns och vilka problem de löser." },
+        { id: "m1-centrala", text: "Känna igen centrala mönster: Strategy, Factory, Observer och Repository." },
+        { id: "m1-ovriga", text: "Öva på Dependency Injection, Decorator och Adapter." },
+        { id: "m1-overkill", text: "Avgöra när ett mönster är overkill." },
+        { id: "m1-anti", text: "Anti-mönster och överanvändning, till exempel overuse-critique i toolbox-rocket.", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique" }
+      ]}]},
+      { title: "2. Felsökningsstrategi · kommer", groups: [{ items: [
+        { id: "m2-hypotes", text: "Hypotesdriven felsökning i stället för gissning." },
+        { id: "m2-isolera", text: "Isolera och återskapa ett fel." },
+        { id: "m2-stack", text: "Läsa och tolka stack traces och felmeddelanden." },
+        { id: "m2-rotorsak", text: "Skilja symptom från rotorsak." },
+        { id: "m2-okant", text: "Strategier för att närma sig ett fel man inte förstår." }
+      ]}]},
+      { title: "3. Verktyg för problemanalys · kommer", groups: [{ items: [
+        { id: "m3-debugger", text: "Debuggern: breakpoints, watch, call stack och villkorade breakpoints." },
+        { id: "m3-loggning", text: "Loggning." },
+        { id: "m3-ovriga", text: "Övriga analysverktyg i .NET, till exempel profilering." },
+        { id: "m3-ratt", text: "Välja rätt verktyg för rätt problem." }
+      ]}]},
+      { title: "4. Att navigera i större kodbaser · vecka 46", groups: [{ items: [
+        { id: "m4-borja", text: "Var man börjar läsa i en okänd kodbas." },
+        { id: "m4-flode", text: "Följa ett flöde, till exempel i bandage-castle." },
+        { id: "m4-modell", text: "Bygga en mental modell av ett system man inte skrivit, enligt Naur." },
+        { id: "m4-struktur", text: "Vanliga mappstrukturer, namngivningskonventioner och begrepp." },
+        { id: "m4-verktyg", text: "Verktygsstöd för navigering: Go to Definition, Find All References och git-arkeologi." }
+      ]}]},
+      { title: "5. Arkitektur, infrastruktur och helhetsförståelse · halvt, vecka 45", groups: [{ items: [
+        { id: "m5-ark", text: "Grundläggande systemarkitektur och hur delarna hänger ihop." },
+        { id: "m5-orsak", text: "Orsak och verkan på systemnivå: ett fel kan ha sin rot någon annanstans än där det syns." },
+        { id: "m5-drift", text: "Driftsformer: serverbaserade appar, containers och serverless." },
+        { id: "m5-leverans", text: "Leveransmodeller: SaaS, PaaS, IaaS och on premise, och vad man själv ansvarar för." },
+        { id: "m5-stil", text: "Arkitekturstilar: monolit och microservices, och deras avvägningar." }
+      ]}]}
+    ]
+  },
+  {
     id: "v45", tab: "Vecka 45", dates: "2–6 nov",
     title: "Vecka 45: designmönster och arkitektur",
     lead: "Veckans fokus är designmönster och arkitektur. Måndag, onsdag och torsdag i sal. Tisdag och fredag eget arbete.",
