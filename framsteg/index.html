@@ -115,7 +115,7 @@ const TRACKS = [
   {
     id: "moment", tab: "Kursens moment", dates: "1 till 5",
     title: "Kursens fem moment",
-    lead: "Kursplanens fem moment i ordning. Vecka 45 tog moment 1 och halva moment 5, vecka 46 tog moment 4. Kvar: moment 2, 3 och resten av 5.",
+    lead: "Kursplanens fem moment i ordning. Lärarens plan: vecka 45 moment 1 och 5, vecka 46 moment 4, vecka 47 moment 2 och 3, vecka 48 avslutning.",
     days: [
       { title: "1. Designmönster · vecka 45", groups: [{ items: [
         { id: "m1-vad", text: "Vad designmönster är, varför de finns och vilka problem de löser." },
@@ -150,6 +150,69 @@ const TRACKS = [
         { id: "m5-drift", text: "Driftsformer: serverbaserade appar, containers och serverless." },
         { id: "m5-leverans", text: "Leveransmodeller: SaaS, PaaS, IaaS och on premise, och vad man själv ansvarar för." },
         { id: "m5-stil", text: "Arkitekturstilar: monolit och microservices, och deras avvägningar." }
+      ]}]}
+    ]
+  },
+  {
+    id: "bandage", tab: "Bandage Castle", dates: "v46–47",
+    title: "Bandage Castle",
+    lead: "Lärarens övningar. Du är nyanställd junior på ett vårdhem för monster. Gör delarna i ordning, skriv svaren i en egen fil och ändra ingen kod förrän en övning ber om det. Fastnar du mer än 20 minuter: skriv ner vad du provat och fråga. Fördjupning kan hoppas över första varvet. Fler delar kommer.",
+    days: [
+      { title: "Del 1 · Kom igång", groups: [{ items: [
+        { id: "bc-1-1", text: "1.1 Installera och starta enligt README steg 1 till 7. Anteckna där README inte stämmer." },
+        { id: "bc-1-2", text: "1.2 Vad gör npm run setup? Beskriv scripts/setup.ts i 3–5 punkter. Skillnad mot db:reset?" },
+        { id: "bc-1-3", text: "1.3 Rundtur som minst fyra roller. Tabell: konto, roll, startsida, tre menyval. Vem ser minst?" },
+        { id: "bc-1-4", text: "1.4 Ett dygn på slottet som frontdesk: monster som kommer i dag, som hämtas i dag, en obetald faktura. Var och vilken URL?" },
+        { id: "bc-1-5", text: "1.5 Ordlistan: skillnaden mellan booking, stay och visit. Varför copper i koden men gold på skärmen?" },
+        { id: "bc-1-6", text: "1.6 Något som verkar fel: skriv ner vad du gjorde, förväntade dig och vad som hände. Laga inget än." },
+        { id: "bc-1-7", text: "1.7 Konfigurationen: .env och .env.example, JWT_SECRET och ENABLE_BILLING_V2. (fördjupning)", sub: true },
+        { id: "bc-1-8", text: "1.8 Två servrar, en adress: proxyn i apps/web/vite.config.ts. (fördjupning)", sub: true },
+        { id: "bc-1-9", text: "1.9 Sessionen: cookien, session.ts och ADR-002 mot ADR-005. (fördjupning)", sub: true },
+        { id: "bc-1-10", text: "1.10 Demodatan: SEED i prisma/seed/index.ts och Lady Grimsby. (fördjupning)", sub: true },
+        { id: "bc-1-11", text: "1.11 Felsök med flit: stoppa MySQL och sätt fel lösenord. Vilka felmeddelanden hjälper? (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 2 · Mappstrukturen", groups: [{ items: [
+        { id: "bc-2-1", text: "2.1 Labb: hur stort är repot? Nio steg med git ls-files i Git Bash, och en sammanfattning." },
+        { id: "bc-2-2", text: "2.2 Hitta filen: gissa först, kontrollera sedan. Anteckna sökväg och sökmetod." },
+        { id: "bc-2-3", text: "2.3 API:ts skelett: en mening per mapp i apps/api/src. index.ts mot app.ts, config.ts mot env.ts." },
+        { id: "bc-2-4", text: "2.4 Webbappens skelett: en mening per mapp i apps/web/src. Varför ligger vissa sidor direkt i pages?" },
+        { id: "bc-2-5", text: "2.5 Samma sak på flera ställen: formatGP och formatGold, useApi och queries, dates. Vilken ska ny kod använda?" },
+        { id: "bc-2-6", text: "2.6 Var bor testerna? Undantagen och vitest.config.ts." },
+        { id: "bc-2-7", text: "2.7 Prisma-mappen: schema, migrationer och seed." },
+        { id: "bc-2-8", text: "2.8 Gör en egen karta två nivåer djupt och jämför med README. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 3 · Principerna bakom repot", groups: [{ items: [
+        { id: "bc-3-1", text: "3.1 Ett repo, tre paket: vem får importera vem?" },
+        { id: "bc-3-2", text: "3.2 Dela upp efter funktion: vilka moduler följer mönstret med tre filer?" },
+        { id: "bc-3-3", text: "3.3 Lager route, service, databas: vilka routes hoppar över servicen?" },
+        { id: "bc-3-4", text: "3.4 Validera vid kanten och hantera fel på ett ställe: hitta undantagen." },
+        { id: "bc-3-5", text: "3.5 Ren kärna, smutsigt skal: rena funktioner och mockar i testerna." },
+        { id: "bc-3-6", text: "3.6 Strangler fig: hur långt har migreringen från legacy kommit?" },
+        { id: "bc-3-7", text: "3.7 Pengar och tid: vilka tabeller följer ADR-006?" },
+        { id: "bc-3-8", text: "3.8 Skriv ner besluten: vilken regel i CONVENTIONS.md bryts?" },
+        { id: "bc-3-9", text: "3.9 Feature flags: hur många finns, och används alla? (fördjupning)", sub: true },
+        { id: "bc-3-10", text: "3.10 Sammanfattning: tabell över de nio principerna, var de följs och inte följs. Vilken ska prioriteras?" }
+      ]}]},
+      { title: "Del 4 · Arkitekturen som helhet", groups: [{ items: [
+        { id: "bc-4-1", text: "4.1 Fyra zoomnivåer enligt C4: rita kontext och containrar." },
+        { id: "bc-4-2", text: "4.2 När API:t startar: index.ts, startRavenLoop och startJobs." },
+        { id: "bc-4-3", text: "4.3 Ett anrops resa genom app.ts: rita pipelinen och testa med curl." },
+        { id: "bc-4-4", text: "4.4 Vem pratar med vem? Graf över modulernas importer, nav och beroenden på legacy." },
+        { id: "bc-4-5", text: "4.5 Datamodellen: ER-diagram över de viktigaste modellerna, utan främmande nycklar." },
+        { id: "bc-4-6", text: "4.6 Webbappens arkitektur: från main.tsx till api.ts som ett träd." },
+        { id: "bc-4-7", text: "4.7 Slutlabb: skriv om ARCHITECTURE.md, med en lista över vad som var fel." },
+        { id: "bc-4-8", text: "4.8 Skriv en egen ADR. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 5 · Att följa ett klick", groups: [{ items: [
+        { id: "bc-5-1", text: "5.1 Labb: verktygslådan. Network-fliken, Copy as cURL och PRISMA_LOG." },
+        { id: "bc-5-2", text: "5.2 Labb: från knapp till databas. Bokningsförfrågan och godkännande." },
+        { id: "bc-5-3", text: "5.3 Labb: vägen tillbaka. React Query, queryKey och invalidateQueries." },
+        { id: "bc-5-4", text: "5.4 Labb: när något går fel. validate, errorHandler och statuskoder." },
+        { id: "bc-5-5", text: "5.5 Labb: sidoeffekter. Notiser, audit-logg och Raven Post." },
+        { id: "bc-5-6", text: "5.6 Labb: ett klick i 2022-koden. Utcheckning i legacy jämfört med godkännandet." },
+        { id: "bc-5-7", text: "5.7 Roller och behörighet: kan en owner nå något den inte borde?" },
+        { id: "bc-5-8", text: "5.8 Rita en beroendegraf för två flöden från olika år." },
+        { id: "bc-5-9", text: "5.9 Samma klick, två vägar: Billing v2 via v2bridge.ts. (fördjupning)", sub: true }
       ]}]}
     ]
   },
@@ -255,13 +318,8 @@ const TRACKS = [
           { id: "v46-on-omraden", text: "Veckans områden: system, designmönster och stor kodbas." },
           { id: "v46-on-bandage", text: "Veckans övningsrepo: bandage-castle. Öppna det på GitHub och tryck på punkt-tangenten för att få Go to Definition i webbläsaren.", link: "https://github.com/niklas-mardby/bandage-castle" }
         ]},
-        { label: "Bandage-castle steg för steg", items: [
-          { id: "v46-bc-las", text: "Läs README, GLOSSARY och ARCHITECTURE.", link: "https://github.com/niklas-mardby/bandage-castle/tree/main/docs" },
-          { id: "v46-bc-flode", text: "Följ ett flöde, till exempel en vistelse från bokning till utcheckning, från webben via routes och service till databasen." },
-          { id: "v46-bc-forvirring", text: "Notera varje gång jag blir förvirrad: kunskap, information eller processorkraft?" },
-          { id: "v46-bc-graf", text: "Rita en beroendegraf för en modul." },
-          { id: "v46-bc-legacy", text: "Jämför samma sak i legacy/ och modules/. Vilka code smells finns i den gamla koden?" },
-          { id: "v46-bc-adr", text: "Läs ADR:erna och notera vilka avvägningar de beskriver, till exempel pengar som koppar och inloggning med cookies.", link: "https://github.com/niklas-mardby/bandage-castle/tree/main/docs/adr" }
+        { label: "Bandage Castle", items: [
+          { id: "v46-bc-flik", text: "Lärarens övningar för Bandage Castle finns i fliken Bandage Castle. Gör delarna i ordning." }
         ]},
         { label: "Förvirrad när du läser ny kod?", items: [
           { id: "v46-on-tre", text: "Tre orsaker till förvirring: brist på kunskap (långtidsminne), information (korttidsminne) och processorkraft (arbetsminne)." },
@@ -295,10 +353,12 @@ const TRACKS = [
       ]},
       { title: "Torsdag 12 nov · Aulan", groups: [{ items: [
         { id: "v46-to-fm", text: "Förmiddag: föreläsning på veckans tema." },
-        { id: "v46-to-em", text: "Eftermiddag: arbete med bandage-castle." }
+        { id: "v46-to-em", text: "Eftermiddag: arbete med Bandage Castle. Fullt fokus på det den här veckan och början av nästa." },
+        { id: "v46-to-deepwiki", text: "Prova AI för att lära känna en kodbas: deepwiki.com. Jämför med det jag själv kommit fram till.", link: "https://deepwiki.com/" },
+        { id: "v46-to-bild", text: "Bilden från föreläsningen: vilka teknologier, ramverk och begrepp känner jag igen?" }
       ]}]},
       { title: "Fredag 13 nov · Eget arbete", groups: [{ items: [
-        { id: "v46-fr-rep", text: "Repetera veckodokumentet och jobba med övningarna." },
+        { id: "v46-fr-rep", text: "Repetera veckodokumentet och jobba med övningarna i Bandage Castle." },
         { id: "v46-fr-fokus", text: "Formulera veckans fokusområden och vad jag behöver stärka." }
       ]}]},
       { title: "Projektet Transportfactory", groups: [{ items: [
