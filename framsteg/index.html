@@ -213,6 +213,88 @@ const TRACKS = [
         { id: "bc-5-7", text: "5.7 Roller och behörighet: kan en owner nå något den inte borde?" },
         { id: "bc-5-8", text: "5.8 Rita en beroendegraf för två flöden från olika år." },
         { id: "bc-5-9", text: "5.9 Samma klick, två vägar: Billing v2 via v2bridge.ts. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 6 · Historiken", groups: [{ items: [
+        { id: "bc-6-1", text: "6.1 Vilka har jobbat här? git shortlog -sn." },
+        { id: "bc-6-2", text: "6.2 Tidslinje från första commit till i dag, indelad i epoker." },
+        { id: "bc-6-3", text: "6.3 Den första veckan: git log --reverse --stat." },
+        { id: "bc-6-4", text: "6.4 Merges och brancher: git log --merges och --graph." },
+        { id: "bc-6-5", text: "6.5 En fils livshistoria, till exempel App.tsx." },
+        { id: "bc-6-6", text: "6.6 Var kommer det här ifrån? git log -S (pickaxe)." },
+        { id: "bc-6-7", text: "6.7 Dokumentation som hängde efter: CHANGELOG.md." },
+        { id: "bc-6-8", text: "6.8 Labb: git bisect. Supplies-länken som leder till 404." },
+        { id: "bc-6-9", text: "6.9 En revert. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 7 · Issues och arbetsflöde", groups: [{ items: [
+        { id: "bc-7-1", text: "7.1 Översikt: öppna issues och etiketter." },
+        { id: "bc-7-2", text: "7.2 Bra och dåliga issues." },
+        { id: "bc-7-3", text: "7.3 Triage av tre issues med needs-triage." },
+        { id: "bc-7-4", text: "7.4 Dubbletter." },
+        { id: "bc-7-5", text: "7.5 Kundens röst: #15, #16, #17 och #30." },
+        { id: "bc-7-6", text: "7.6 Labb: är felet redan lagat? (#19 och #5)" },
+        { id: "bc-7-7", text: "7.7 Labb: är det en bugg? (#20)" },
+        { id: "bc-7-8", text: "7.8 Labb: för stor för en issue. (#24)" },
+        { id: "bc-7-9", text: "7.9 Labb: ett test som ibland misslyckas. (#26)" },
+        { id: "bc-7-10", text: "7.10 Labb: ett säkerhetsfel i en publik issue. (#17) Krävs för felsökningens 3.2." },
+        { id: "bc-7-11", text: "7.11 Labb: från issue till kod." },
+        { id: "bc-7-12", text: "7.12 Labb: granska en PR. (#27)" },
+        { id: "bc-7-13", text: "7.13 Dina egna fynd." },
+        { id: "bc-7-14", text: "7.14 Gör det på riktigt. (fördjupning)", sub: true }
+      ]}]}
+    ]
+  },
+  {
+    id: "felsok", tab: "Felsökning", dates: "v47",
+    title: "Bandage Castle: Felsökningsstrategi",
+    lead: "Leta fel med metod i stället för att gissa. Stå på main med orörd kod och kör npm run db:reset före varje del. Skriv ett felsökningsprotokoll för varje fel: Symptom, Återskapa, Hypoteser, Rotorsak och Åtgärd. Labbar och vanliga övningar är obligatoriska, fördjupning är frivillig.",
+    days: [
+      { title: "Innan du börjar", groups: [{ items: [
+        { id: "fs-0-krav", text: "Från onboardingen: Del 1, labbarna i Del 5, Del 6 och 7.10, plus rutan om Claude Code i Del 7." },
+        { id: "fs-0-main", text: "Stå på main med orörd kod och kör npm run db:reset." }
+      ]}]},
+      { title: "Del 1 · Symptom och rotorsak", groups: [{ items: [
+        { id: "fs-1-1", text: "1.1 Labb: samma faktura, två belopp. formatGP och flyttal." },
+        { id: "fs-1-2", text: "1.2 Lagret: Dragon-grade burn salve vid exakt gränsvärdet." },
+        { id: "fs-1-3", text: "1.3 Veckoschemat: Igor har minus 32 timmar." },
+        { id: "fs-1-4", text: "1.4 Fakturaraden Lines. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 2 · Återskapa och isolera", groups: [{ items: [
+        { id: "fs-2-1", text: "2.1 Labb: datumet som flyttar sig. Samma som din datumbugg, skriv protokollet." },
+        { id: "fs-2-2", text: "2.2 Load more: tickets som aldrig dyker upp." },
+        { id: "fs-2-3", text: "2.3 Kuriren: Old Featherbottom på två resor samtidigt." },
+        { id: "fs-2-4", text: "2.4 Platserna i lyan: fler än tre samtidigt. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 3 · Felmeddelanden och stack traces", groups: [{ items: [
+        { id: "fs-3-1", text: "3.1 Labb: den vita sidan. Pebble och TypeError." },
+        { id: "fs-3-2", text: "3.2 Sökningen som inget gör: O'Brien. Kräver 7.10." },
+        { id: "fs-3-3", text: "3.3 Testet som är avstängt: lateDays. Du har redan hittat felet." },
+        { id: "fs-3-4", text: "3.4 Många fel på en gång: @ts-nocheck. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 4 · Hypotesdriven felsökning", groups: [{ items: [
+        { id: "fs-4-1", text: "4.1 Labb: månaden som är fel. getMonth räknar från 0." },
+        { id: "fs-4-2", text: "4.2 Åldern: monster som är ett år för gamla." },
+        { id: "fs-4-3", text: "4.3 Hiring Hall: monster under behandling i Available soon." },
+        { id: "fs-4-4", text: "4.4 Audit-loggen: bara en av två ändringar syns. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 5 · Ett fel du inte förstår", groups: [{ items: [
+        { id: "fs-5-1", text: "5.1 Labb: fel kund på startsidan. React Query och staleTime." },
+        { id: "fs-5-2", text: "5.2 Igor skriver: den gamla rollen STAFF. Din hypotes från 2.2. (fördjupning)", sub: true },
+        { id: "fs-5-3", text: "5.3 Basilisken och tuppormen: regeln gäller åt ett håll." },
+        { id: "fs-5-4", text: "5.4 Skiftbytet: Take it mot admin-formuläret." },
+        { id: "fs-5-5", text: "5.5 Kurirresan med Billing v2. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 6 · Efter att du hittat felet", groups: [{ items: [
+        { id: "fs-6-1", text: "6.1 Labb: fem varför för lateDays. Du har gjort det mesta redan." },
+        { id: "fs-6-2", text: "6.2 Guldet överallt: alla funktioner som formaterar guld." },
+        { id: "fs-6-3", text: "6.3 Två klockor: två kontroller av överlappande tider. (fördjupning)", sub: true },
+        { id: "fs-6-4", text: "6.4 Fem varför på egen hand. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Avslutning", groups: [{ items: [
+        { id: "fs-av-tabell", text: "Översikt: tabell med labbar och övningar per del, och vad som inte gjorts och varför." },
+        { id: "fs-av-basta", text: "Ditt bästa protokoll från en Öva själv-uppgift, med motivering." },
+        { id: "fs-av-reflektion", text: "Reflektion, 150–250 ord per fråga: gissning eller metod, symptom och rotorsak, felmeddelanden, Claude Code och din egen checklista." },
+        { id: "fs-av-med", text: "Vad tar du med dig från veckan?" },
+        { id: "fs-av-in", text: "Lämna in svarsdokumentet i Classroom." }
       ]}]}
     ]
   },
@@ -371,8 +453,56 @@ const TRACKS = [
       ]}]}
     ]
   },
-  { id: "v47", tab: "Vecka 47", dates: "16–20 nov", title: "Vecka 47", lead: "", days: [] },
-  { id: "v48", tab: "Vecka 48", dates: "23–27 nov", title: "Vecka 48", lead: "", days: [] },
+  {
+    id: "v47", tab: "Vecka 47", dates: "16–20 nov",
+    title: "Vecka 47: felsökningsstrategi och problemanalys",
+    lead: "Kursens moment 2 och 3. Måndag i Aulan, onsdag och fredag i sal 4, tisdag och torsdag eget arbete.",
+    days: [
+      { title: "Måndag 16 nov · Aulan", groups: [{ items: [
+        { id: "v47-mo-intro", text: "Föreläsning: felsökningsstrategier och Bandage Castle Felsökningsstrategi." },
+        { id: "v47-mo-symptom", text: "Symptom och rotorsak: lös inte symptomet, hitta orsaken. Är det datan eller visningen?" },
+        { id: "v47-mo-issues", text: "Läs issues-listan på GitHub. Notera taggarna och hur olika issues är skrivna.", link: "https://github.com/niklas-mardby/bandage-castle/issues" },
+        { id: "v47-mo-protokoll", text: "Exempelprotokollen för #25, #28, #26 och #7: jämför det mindre bra med det bra." },
+        { id: "v47-mo-isolera", text: "Återskapa och isolera: krymp till ett lager, en användare och färre steg." },
+        { id: "v47-mo-hypotes", text: "Hypotesdriven felsökning: testa det billigaste först och vilja att hypoteserna faller." },
+        { id: "v47-mo-claude", text: "Claude Code som gummianka: be om en strategi, inte om svaret." },
+        { id: "v47-mo-meta", text: "Efter felet: finns samma fel på fler ställen?" }
+      ]}]},
+      { title: "Tisdag 17 nov · Eget arbete", groups: [{ items: [
+        { id: "v47-ti-felsok", text: "Eget arbete med Bandage Castle Felsökningsstrategi." }
+      ]}]},
+      { title: "Onsdag 18 nov · Sal 4", groups: [{ items: [
+        { id: "v47-on-intro", text: "Föreläsning: problemanalys och Bandage Castle Problemanalys." }
+      ]}]},
+      { title: "Torsdag 19 nov · Eget arbete", groups: [{ items: [
+        { id: "v47-to-eget", text: "Eget arbete med kursmaterialet." }
+      ]}]},
+      { title: "Fredag 20 nov · Sal 4", groups: [{ items: [
+        { id: "v47-fr-eget", text: "Eget arbete med kursmaterialet." }
+      ]}]}
+    ]
+  },
+  {
+    id: "v48", tab: "Vecka 48", dates: "23–27 nov",
+    title: "Vecka 48: avsluta kursen",
+    lead: "Grupparbetet om Bandage Castle börjar. Den personliga inlämningen ska in fredag 27 november.",
+    days: [
+      { title: "Personlig inlämning, eget arbete", groups: [{ items: [
+        { id: "v48-in-eko", text: "Ekosystemet: förklaringar för alla begrepp, och länk till arket delat för alla med länken." },
+        { id: "v48-in-kodlas", text: "Kodläsning v.45: anteckningar, ett par timmar." },
+        { id: "v48-in-mapptrad", text: "Mappträdsövningar: anteckningar från övning 1–7 med Daniel." },
+        { id: "v48-in-toolbox", text: "toolbox-rocket: anteckningar." },
+        { id: "v48-in-bc", text: "Bandage Castle: 50–80 procent, med anteckningar." },
+        { id: "v48-in-felsok", text: "Bandage Castle Felsökningsstrategi: 50–80 procent." },
+        { id: "v48-in-problem", text: "Bandage Castle Problemanalys: 50–80 procent." },
+        { id: "v48-in-ovrigt", text: "Övrigt: Transportfactory, förhören, framstegssidan och buggfynden." },
+        { id: "v48-in-lamna", text: "Lämna in dokumentet i Classroom, fredag 27 november." }
+      ]}]},
+      { title: "Grupparbete", groups: [{ items: [
+        { id: "v48-gr-start", text: "Grupparbetet om Bandage Castle. Detaljer kommer." }
+      ]}]}
+    ]
+  },
   {
     id: "wiki", tab: "Wikin", dates: "självstudier",
     title: "Självstudieserien på wikin",
