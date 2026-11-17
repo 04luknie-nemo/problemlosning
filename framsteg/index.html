@@ -158,6 +158,10 @@ const TRACKS = [
     title: "Bandage Castle",
     lead: "Lärarens övningar. Du är nyanställd junior på ett vårdhem för monster. Gör delarna i ordning, skriv svaren i en egen fil och ändra ingen kod förrän en övning ber om det. Fastnar du mer än 20 minuter: skriv ner vad du provat och fråga. Fördjupning kan hoppas över första varvet. Fler delar kommer.",
     days: [
+      { title: "Del 0 · Express för dig som kan .NET", groups: [{ items: [
+        { id: "bc-0-las", text: "0.1–0.5 Läs: vad Express är, pipelinen i app.ts, uppslagstabellen .NET och Express, samma endpoint i båda världarna och tre saker som förvirrar." },
+        { id: "bc-0-6", text: "0.6 Reflektera: ordningen för authenticate, var exceptions fångas i Express, och vilken rad i tabellen som tar längst tid att vänja sig vid." }
+      ]}]},
       { title: "Del 1 · Kom igång", groups: [{ items: [
         { id: "bc-1-1", text: "1.1 Installera och starta enligt README steg 1 till 7. Anteckna där README inte stämmer." },
         { id: "bc-1-2", text: "1.2 Vad gör npm run setup? Beskriv scripts/setup.ts i 3–5 punkter. Skillnad mot db:reset?" },
@@ -204,6 +208,7 @@ const TRACKS = [
         { id: "bc-4-8", text: "4.8 Skriv en egen ADR. (fördjupning)", sub: true }
       ]}]},
       { title: "Del 5 · Att följa ett klick", groups: [{ items: [
+        { id: "bc-5-ex", text: "Exempel: placera ett monster i en lya, steg 1–7 och frågorna." },
         { id: "bc-5-1", text: "5.1 Labb: verktygslådan. Network-fliken, Copy as cURL och PRISMA_LOG." },
         { id: "bc-5-2", text: "5.2 Labb: från knapp till databas. Bokningsförfrågan och godkännande." },
         { id: "bc-5-3", text: "5.3 Labb: vägen tillbaka. React Query, queryKey och invalidateQueries." },
@@ -231,6 +236,7 @@ const TRACKS = [
         { id: "bc-7-3", text: "7.3 Triage av tre issues med needs-triage." },
         { id: "bc-7-4", text: "7.4 Dubbletter." },
         { id: "bc-7-5", text: "7.5 Kundens röst: #15, #16, #17 och #30." },
+        { id: "bc-7-ex", text: "Exempel: finns funktionen redan? (#23)" },
         { id: "bc-7-6", text: "7.6 Labb: är felet redan lagat? (#19 och #5)" },
         { id: "bc-7-7", text: "7.7 Labb: är det en bugg? (#20)" },
         { id: "bc-7-8", text: "7.8 Labb: för stor för en issue. (#24)" },
@@ -240,6 +246,13 @@ const TRACKS = [
         { id: "bc-7-12", text: "7.12 Labb: granska en PR. (#27)" },
         { id: "bc-7-13", text: "7.13 Dina egna fynd." },
         { id: "bc-7-14", text: "7.14 Gör det på riktigt. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Avslutning", groups: [{ items: [
+        { id: "bc-av-tabell", text: "Översikt: tabell per del med gjorda uppgifter, inte gjorda och varför, och fördjupningar." },
+        { id: "bc-av-sida", text: "Bandage Castle på en sida: arkitekturbild, tidslinje, tre filer att läsa först, tre ställen att vara försiktig med och en förbättring av docs." },
+        { id: "bc-av-reflektion", text: "Reflektion, 150–250 ord per fråga: dokumentationen, Claude Code, historiken, från .NET och nästa kodbas." },
+        { id: "bc-av-med", text: "Vad tar du med dig?" },
+        { id: "bc-av-in", text: "Lämna in svarsdokumentet i Classroom." }
       ]}]}
     ]
   },
