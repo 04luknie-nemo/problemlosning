@@ -323,14 +323,54 @@ const TRACKS = [
   {
     id: "problem", tab: "Problemanalys", dates: "v47",
     title: "Bandage Castle: Problemanalys",
-    lead: "Verktyg för problemanalys, kursens moment 3. Övningarna läggs in när dokumentet delas. Dokumentet slutar med en avslutning som de tidigare, och lämnas in i Classroom.",
+    lead: "Verktygen som gör felsökningen snabbare: debuggern, loggar och prestandamätning. Skriv samma protokoll som i felsökningen, med en extra rubrik: Verktyg. Stå på main och kör npm run db:reset före varje del. Labbar och vanliga övningar är obligatoriska.",
     days: [
-      { title: "Delarna enligt föreläsningen", groups: [{ items: [
-        { id: "pa-debugger", text: "Debuggern: watch, call stack och villkorade brytpunkter." },
-        { id: "pa-loggning", text: "Loggning: stack traces och fel i en körande app." },
-        { id: "pa-profilering", text: "Profilering och prestanda." },
-        { id: "pa-verktyg", text: "Rätt verktyg för rätt problem." },
-        { id: "pa-avslutning", text: "Avslutning, och inlämning i Classroom." }
+      { title: "Innan du börjar", groups: [{ items: [
+        { id: "pa-0-krav", text: "Onboardingens Del 1 och labbarna i Del 5, och felsökningens protokoll och Del 2–3." },
+        { id: "pa-0-debug", text: "Starta appen med debuggern: JavaScript Debug Terminal och npm run dev. Raden Debugger attached ska synas." }
+      ]}]},
+      { title: "Del 1 · Debuggern", groups: [{ items: [
+        { id: "pa-1-1", text: "1.1 Labb: två belopp på samma faktura. ENABLE_BILLING_V2=\"false\" räknas som sant." },
+        { id: "pa-1-2", text: "1.2 Felsök ett test: lateDays med brytpunkt och Debug Console." },
+        { id: "pa-1-3", text: "1.3 Debuggern i webbläsaren: formatGP och faktura #11." },
+        { id: "pa-1-4", text: "1.4 Körschemat: stega genom sorteringen i stopsFor. (fördjupning)", sub: true },
+        { id: "pa-1-5", text: "1.5 Testet som inte kan misslyckas: Promise i toBeTruthy. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 2 · Watch, call stack och villkorade brytpunkter", groups: [{ items: [
+        { id: "pa-2-1", text: "2.1 Labb: artsidan under luppen. Villkorad brytpunkt, watch, call stack och hit count." },
+        { id: "pa-2-2", text: "2.2 Hesters måltider i buildSchedule." },
+        { id: "pa-2-3", text: "2.3 Den saknade ticketen: nextCursor med watch." },
+        { id: "pa-2-4", text: "2.4 Nattpassen: villkorad brytpunkt i shiftHours. (fördjupning)", sub: true },
+        { id: "pa-2-5", text: "2.5 Den sällsynta dubbletten i reference.test.ts. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 3 · Loggning", groups: [{ items: [
+        { id: "pa-3-1", text: "3.1 Labb: vad loggar appen? console, PRISMA_LOG, logpoint och en anropslogg." },
+        { id: "pa-3-2", text: "3.2 Vilken sida frågar mest? Räkna frågorna för fyra sidor." },
+        { id: "pa-3-3", text: "3.3 Vad ska inte loggas?" },
+        { id: "pa-3-4", text: "3.4 En kapplöpning i loggen. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 4 · Stack traces och fel i en körande app", groups: [{ items: [
+        { id: "pa-4-1", text: "4.1 Labb: var kastades felet? /api/lairs/abc, Caught och Uncaught Exceptions." },
+        { id: "pa-4-2", text: "4.2 Stanna på felet i webbläsaren: Pebble." },
+        { id: "pa-4-3", text: "4.3 Rad 23 eller rad 8? Source maps." },
+        { id: "pa-4-4", text: "4.4 Bruset i inloggningen: jsonwebtoken. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 5 · Profilering och prestanda", groups: [{ items: [
+        { id: "pa-5-1", text: "5.1 Labb: varför gör artsidan så många frågor? N+1 och Priyas återställda förbättring." },
+        { id: "pa-5-2", text: "5.2 En CPU-profil." },
+        { id: "pa-5-3", text: "5.3 Vattenfallet på startsidan. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 6 · Rätt verktyg för rätt problem", groups: [{ items: [
+        { id: "pa-6-1", text: "6.1 Labb: debuggern som aldrig stannar. Fel kund på startsidan." },
+        { id: "pa-6-2", text: "6.2 Välj verktyg för fem situationer, och pröva minst två." },
+        { id: "pa-6-3", text: "6.3 Ett gammalt fel med nya verktyg. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Avslutning", groups: [{ items: [
+        { id: "pa-av-tabell", text: "Översikt: tabell per del med labbar, övningar, och vad som inte gjorts och varför." },
+        { id: "pa-av-basta", text: "Ditt bästa protokoll, med rubriken Verktyg och en motivering." },
+        { id: "pa-av-reflektion", text: "Reflektion, 150–250 ord per fråga: debuggern, fel verktyg, loggning, mät först och från .NET." },
+        { id: "pa-av-med", text: "Vad tar du med dig?" },
+        { id: "pa-av-in", text: "Lämna in svarsdokumentet i Classroom." }
       ]}]}
     ]
   },
@@ -512,7 +552,11 @@ const TRACKS = [
         { id: "v47-on-ai", text: "Om AI och branschen: videon The Industry Is Catching Up. Titta igen och anteckna begrepp och personer." },
         { id: "v47-on-persona", text: "Forma din yrkespersona: följ bra personer, till exempel Matt Pocock, hitta innehåll och testa i eget projekt." },
         { id: "v47-on-intro", text: "Föreläsning: problemanalys och Bandage Castle Problemanalys." },
-        { id: "v47-on-demo", text: "Demo i debuggern: brytpunkt i bokning av besök, stega igenom, villkorad brytpunkt i habitat.ts och watches." }
+        { id: "v47-on-demo", text: "Demo i debuggern: brytpunkt i bokning av besök, stega igenom, villkorad brytpunkt i habitat.ts och watches." },
+        { id: "v47-on-logg", text: "Loggning: kan debuggern hjälpa när en kund säger att fakturan var fel i fredags? En bra loggrad svarar på när, vem, vad, hur det gick och hur lång tid det tog. Logpoint på /api/lairs/abc." },
+        { id: "v47-on-stack", text: "Stack traces och fel i en körande app: caught och uncaught exceptions." },
+        { id: "v47-on-prof", text: "Profilering: hur länge med Network Timing, hur många gånger med PRISMA_LOG, och var i koden med Take Performance Profile." },
+        { id: "v47-on-ratt", text: "Rätt verktyg: vad betyder det när ett verktyg inte ger något utslag?" }
       ]}]},
       { title: "Torsdag 19 nov · Eget arbete", groups: [{ items: [
         { id: "v47-to-eget", text: "Eget arbete med kursmaterialet." }
@@ -539,7 +583,10 @@ const TRACKS = [
         { id: "v48-in-lamna", text: "Lämna in dokumentet i Classroom, fredag 27 november." }
       ]}]},
       { title: "Grupparbete", groups: [{ items: [
-        { id: "v48-gr-start", text: "Grupparbetet om Bandage Castle. Detaljer kommer." }
+        { id: "v48-gr-grupp", text: "Hitta en grupp, helst tre personer. Säg till läraren om du vill vara med någon särskild." },
+        { id: "v48-gr-start", text: "Läs detaljerna i Classroom, som kommer fredag 20 november." },
+        { id: "v48-gr-arbete", text: "Samarbeta och sammanställ vad ni lärt er från Bandage Castle." },
+        { id: "v48-gr-pres", text: "Presentation i gruppen fredag 27 november, sista kursdagen." }
       ]}]}
     ]
   },
