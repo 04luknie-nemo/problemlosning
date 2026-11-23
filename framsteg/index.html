@@ -58,7 +58,8 @@ nav a[aria-current="page"] { border-color: var(--accent); background: var(--acce
 nav a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .weekbox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .weekbox-label { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-nav.weeks { flex: 1 1 auto; flex-wrap: wrap; overflow: visible; padding: 0; }
+nav.weeks { flex: 0 1 auto; flex-wrap: wrap; overflow: visible; padding: 0; }
+nav.grouptab { margin-left: auto; padding-left: 24px; border-left: 1px solid var(--line); }
 nav.weeks a { padding: 5px 10px; grid-auto-flow: column; align-items: baseline; gap: 6px; background: var(--bg); }
 .intro { display: grid; gap: 4px; }
 .intro h2 { font: 700 24px/1.2 var(--font-display); margin: 0; }
@@ -117,6 +118,7 @@ footer code { font-family: var(--font-mono); font-size: 12px; }
   <div class="weekbox">
     <span class="weekbox-label">Veckor</span>
     <nav id="weeks" class="weeks" aria-label="Veckor"></nav>
+    <nav id="grouptab" class="weeks grouptab" aria-label="Gruppen"></nav>
   </div>
 
   <nav id="tabs" aria-label="Moment, övningar och wiki"></nav>
@@ -767,6 +769,7 @@ function renderTabs() {
   const cur = current();
   $("tabs").innerHTML = "";
   $("weeks").innerHTML = "";
+  $("grouptab").innerHTML = "";
   TRACKS.forEach(t => {
     const a = document.createElement("a");
     a.href = "#" + t.id;
@@ -778,7 +781,7 @@ function renderTabs() {
     n.className = "n";
     n.textContent = items.length ? countOf(items) + "/" + items.length : t.dates;
     a.append(label, n);
-    $(isWeek(t) ? "weeks" : "tabs").append(a);
+    $(t.custom === "group" ? "grouptab" : isWeek(t) ? "weeks" : "tabs").append(a);
   });
 }
 
