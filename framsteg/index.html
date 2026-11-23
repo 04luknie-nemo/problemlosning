@@ -87,6 +87,20 @@ li.is-done .text > span:first-child { color: var(--muted); text-decoration: line
 footer { font-size: 13px; color: var(--muted); max-width: 62ch; }
 footer code { font-family: var(--font-mono); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+.gscroll { overflow-x: auto; }
+.gtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gtable th { font: 500 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 10px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.gtable td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.gtable tr:last-child td { border-bottom: 0; }
+.gpart { min-width: 130px; }
+.gnote { font-size: 12px; color: var(--muted); margin-top: 2px; min-width: 80px; }
+.gchip { display: inline-block; font: 500 12px var(--font-mono); border-radius: 4px; padding: 0 6px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+.g-klar { color: var(--done); background: var(--done-soft); border-color: var(--done); }
+.g-nastan { color: var(--done); border-color: var(--done); }
+.g-delvis { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.gwho { font-weight: 500; min-width: 90px; }
+.gnone { color: #b4532a; }
+.gfoot { font-size: 13px; color: var(--muted); margin: 0; }
 </style>
 
 <div class="wrap">
@@ -633,6 +647,92 @@ const TRACKS = [
   }
 ];
 
+// GRUPPEN. Vad varje medlem har gjort i de tre Bandage Castle-dokumenten.
+// Status: "klar", "nastan", "delvis", "inget" eller "okant". Lukas räknas fram från bockarna.
+const GROUP_TRACK = {
+  id: "grupp", tab: "Gruppen", dates: "v48", days: [], custom: "group",
+  title: "Gruppen och Bandage Castle",
+  lead: "Vad var och en har gjort i onboardingen, Felsökning och Problemanalys. Använd tabellerna för att fördela vem som presenterar vad, och se vilka delar ingen har gjort."
+};
+const MEMBERS = ["Lukas", "Filip", "Daniel", "Medlem 3"];
+const DOCS = [
+  { id: "bc", title: "Onboarding", parts: [
+    { n: 0, name: "Express för .NET", Filip: ["okant", "Inte nämnt"], Daniel: ["inget", ""], "Medlem 3": ["klar", ""] },
+    { n: 1, name: "Kom igång", Filip: ["klar", "Plus alla fördjupningar"], Daniel: ["klar", "Utan fördjupning"], "Medlem 3": ["klar", "Till 1.6"] },
+    { n: 2, name: "Mappstrukturen", Filip: ["delvis", "2.1–2.3"], Daniel: ["delvis", "Bara 2.1"], "Medlem 3": ["klar", "Till 2.7"] },
+    { n: 3, name: "Principerna", Filip: ["delvis", "3.1–3.4"], Daniel: ["delvis", "Ungefär hälften"], "Medlem 3": ["nastan", "Till 3.8"] },
+    { n: 4, name: "Arkitekturen", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["klar", "Till 4.7"] },
+    { n: 5, name: "Följa ett klick", Filip: ["nastan", "Nästan alla, plus fördjupning"], Daniel: ["nastan", "Till 5.8"], "Medlem 3": ["inget", ""] },
+    { n: 6, name: "Historiken", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 7, name: "Issues", Filip: ["nastan", "Nästan allt"], Daniel: ["nastan", "Nästan hela"], "Medlem 3": ["inget", ""] }
+  ]},
+  { id: "fs", title: "Felsökningsstrategi", parts: [
+    { n: 1, name: "Symptom och rotorsak", Filip: ["delvis", "Bara labb 1.1"], Daniel: ["inget", ""], "Medlem 3": ["klar", "Till 1.3"] },
+    { n: 2, name: "Återskapa och isolera", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["klar", "Till 2.3"] },
+    { n: 3, name: "Felmeddelanden och stack traces", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 4, name: "Hypotesdriven felsökning", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["klar", "Till 4.3"] },
+    { n: 5, name: "Ett fel du inte förstår", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 6, name: "Efter att du hittat felet", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] }
+  ]},
+  { id: "pa", title: "Problemanalys", parts: [
+    { n: 1, name: "Debuggern", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["klar", "Till 1.3"] },
+    { n: 2, name: "Watch, call stack och villkor", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 3, name: "Loggning", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 4, name: "Stack traces i en körande app", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 5, name: "Profilering och prestanda", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] },
+    { n: 6, name: "Rätt verktyg", Filip: ["inget", ""], Daniel: ["inget", ""], "Medlem 3": ["inget", ""] }
+  ]}
+];
+const STATUS = { klar: "Klar", nastan: "Nästan", delvis: "Delvis", inget: "Inget", okant: "?" };
+
+function lukasStatus(docId, n) {
+  const track = TRACKS.find(t => t.id === { bc: "bandage", fs: "felsok", pa: "problem" }[docId]);
+  const items = allItems(track).filter(i => !i.sub && i.id.startsWith(docId + "-" + n + "-"));
+  if (!items.length) return ["okant", ""];
+  const c = countOf(items), r = c / items.length;
+  const s = r === 1 ? "klar" : r >= 0.6 ? "nastan" : c > 0 ? "delvis" : "inget";
+  return [s, c + " av " + items.length];
+}
+
+function renderGroup(view) {
+  DOCS.forEach(doc => {
+    const s = document.createElement("section"); s.className = "day";
+    const head = document.createElement("div"); head.className = "day-head";
+    const h3 = document.createElement("h3"); h3.textContent = doc.title;
+    head.append(h3); s.append(head);
+    const scroll = document.createElement("div"); scroll.className = "gscroll";
+    const table = document.createElement("table"); table.className = "gtable";
+    const thead = document.createElement("thead"); const hr = document.createElement("tr");
+    ["Del", ...MEMBERS, "Kan presentera"].forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.append(th); });
+    thead.append(hr); table.append(thead);
+    const tbody = document.createElement("tbody");
+    doc.parts.forEach(p => {
+      const tr = document.createElement("tr");
+      const td0 = document.createElement("td"); td0.className = "gpart";
+      td0.textContent = p.n + " " + p.name; tr.append(td0);
+      const strong = [];
+      MEMBERS.forEach(m => {
+        const [st, note] = m === "Lukas" ? lukasStatus(doc.id, p.n) : (p[m] || ["okant", ""]);
+        if (st === "klar" || st === "nastan") strong.push(m);
+        const td = document.createElement("td");
+        const chip = document.createElement("span"); chip.className = "gchip g-" + st; chip.textContent = STATUS[st];
+        td.append(chip);
+        if (note) { const sm = document.createElement("div"); sm.className = "gnote"; sm.textContent = note; td.append(sm); }
+        tr.append(td);
+      });
+      const tdc = document.createElement("td"); tdc.className = strong.length ? "gwho" : "gwho gnone";
+      tdc.textContent = strong.length ? strong.join(", ") : "Ingen";
+      tr.append(tdc);
+      tbody.append(tr);
+    });
+    table.append(tbody); scroll.append(table); s.append(scroll);
+    view.append(s);
+  });
+  const f = document.createElement("p"); f.className = "gfoot";
+  f.textContent = "Lukas kolumn räknas fram från bockarna i flikarna, utan fördjupningar. De andras kolumner bygger på vad de berättade måndag 23 november.";
+  view.append(f);
+}
+
 function wikiItems(title, hasExercises, where) {
   const slug = title.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const items = [{ id: "wiki-las-" + slug, text: "Läs: " + title, link: w(title) }];
@@ -660,6 +760,8 @@ function current() {
 }
 
 const isWeek = t => /^v4\d$/.test(t.id);
+// Gruppfliken läggs efter Problemanalys. Den har inga bockar och räknas inte i totalen.
+TRACKS.splice(TRACKS.findIndex(t => t.id === "problem") + 1, 0, GROUP_TRACK);
 
 function renderTabs() {
   const cur = current();
@@ -699,6 +801,8 @@ function renderView() {
   const p = document.createElement("p"); p.textContent = t.lead || (t.dates + ". Läraren publicerar veckodokumentet senare.");
   intro.append(h2, p);
   view.append(intro);
+
+  if (t.custom === "group") { renderGroup(view); return; }
 
   if (!t.days.length) {
     const s = document.createElement("section"); s.className = "day";
