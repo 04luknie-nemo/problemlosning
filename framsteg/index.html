@@ -669,16 +669,16 @@ const DOCS = [
     { n: 7, name: "Issues", Filip: ["nastan", "Nästan allt"], Daniel: ["nastan", "Nästan hela"], "Christian": ["inget", ""] }
   ]},
   { id: "fs", title: "Felsökningsstrategi", parts: [
-    { n: 1, name: "Symptom och rotorsak", Filip: ["delvis", "Bara labb 1.1"], Daniel: ["inget", ""], "Christian": ["klar", "Till 1.3"] },
+    { n: 1, name: "Symptom och rotorsak", Filip: ["delvis", "Labb 1.1, även i gruppen"], Daniel: ["delvis", "Labb 1.1 i gruppen"], "Christian": ["klar", "Till 1.3"] },
     { n: 2, name: "Återskapa och isolera", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 2.3"] },
-    { n: 3, name: "Felmeddelanden och stack traces", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 3, name: "Felmeddelanden och stack traces", Filip: ["klar", "3.1 och 3.3 i gruppen"], Daniel: ["klar", "3.1 och 3.3 i gruppen"], "Christian": ["klar", "3.1 och 3.3 i gruppen"] },
     { n: 4, name: "Hypotesdriven felsökning", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 4.3"] },
     { n: 5, name: "Ett fel du inte förstår", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
     { n: 6, name: "Efter att du hittat felet", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] }
   ]},
   { id: "pa", title: "Problemanalys", parts: [
     { n: 1, name: "Debuggern", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 1.3"] },
-    { n: 2, name: "Watch, call stack och villkor", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 2, name: "Watch, call stack och villkor", Filip: ["delvis", "Labb 2.1 i gruppen"], Daniel: ["delvis", "Labb 2.1 i gruppen"], "Christian": ["delvis", "Labb 2.1 i gruppen"] },
     { n: 3, name: "Loggning", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
     { n: 4, name: "Stack traces i en körande app", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
     { n: 5, name: "Profilering och prestanda", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
@@ -731,7 +731,7 @@ function renderGroup(view) {
     view.append(s);
   });
   const f = document.createElement("p"); f.className = "gfoot";
-  f.textContent = "Lukas kolumn räknas fram från bockarna i flikarna, utan fördjupningar. De andras kolumner bygger på vad de berättade måndag 23 november.";
+  f.textContent = "Lukas kolumn räknas fram från bockarna i flikarna, utan fördjupningar. De andras kolumner bygger på vad de berättade måndag 23 november, plus gruppens labbar onsdag 25 november: Felsökning 1.1, 3.1 och 3.3 och Problemanalys 2.1.";
   view.append(f);
 }
 
