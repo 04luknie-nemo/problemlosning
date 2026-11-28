@@ -56,6 +56,11 @@ nav a {
 nav a .n { font: 500 11px var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 nav a[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
 nav a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.weekbox { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.weekbox-label { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+nav.weeks { flex: 0 1 auto; flex-wrap: wrap; overflow: visible; padding: 0; }
+nav.grouptab { margin-left: auto; padding-left: 24px; border-left: 1px solid var(--line); }
+nav.weeks a { padding: 5px 10px; grid-auto-flow: column; align-items: baseline; gap: 6px; background: var(--bg); }
 .intro { display: grid; gap: 4px; }
 .intro h2 { font: 700 24px/1.2 var(--font-display); margin: 0; }
 .intro p { margin: 0; color: var(--muted); max-width: 62ch; }
@@ -83,6 +88,20 @@ li.is-done .text > span:first-child { color: var(--muted); text-decoration: line
 footer { font-size: 13px; color: var(--muted); max-width: 62ch; }
 footer code { font-family: var(--font-mono); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+.gscroll { overflow-x: auto; }
+.gtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gtable th { font: 500 11px var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 10px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.gtable td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.gtable tr:last-child td { border-bottom: 0; }
+.gpart { min-width: 130px; }
+.gnote { font-size: 12px; color: var(--muted); margin-top: 2px; min-width: 80px; }
+.gchip { display: inline-block; font: 500 12px var(--font-mono); border-radius: 4px; padding: 0 6px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+.g-klar { color: var(--done); background: var(--done-soft); border-color: var(--done); }
+.g-nastan { color: var(--done); border-color: var(--done); }
+.g-delvis { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.gwho { font-weight: 500; min-width: 90px; }
+.gnone { color: #b4532a; }
+.gfoot { font-size: 13px; color: var(--muted); margin: 0; }
 </style>
 
 <div class="wrap">
@@ -96,7 +115,13 @@ footer code { font-family: var(--font-mono); font-size: 12px; }
     <div class="status" id="status" role="status">Bockarna sparas i den här webbläsaren.</div>
   </header>
 
-  <nav id="tabs" aria-label="Veckor och wiki"></nav>
+  <div class="weekbox">
+    <span class="weekbox-label">Veckor</span>
+    <nav id="weeks" class="weeks" aria-label="Veckor"></nav>
+    <nav id="grouptab" class="weeks grouptab" aria-label="Gruppen"></nav>
+  </div>
+
+  <nav id="tabs" aria-label="Moment, övningar och wiki"></nav>
 
   <main id="view"></main>
 
@@ -124,14 +149,14 @@ const TRACKS = [
         { id: "m1-overkill", text: "Avgöra när ett mönster är overkill." },
         { id: "m1-anti", text: "Anti-mönster och överanvändning, till exempel overuse-critique i toolbox-rocket.", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique" }
       ]}]},
-      { title: "2. Felsökningsstrategi · kommer", groups: [{ items: [
+      { title: "2. Felsökningsstrategi · vecka 47", groups: [{ items: [
         { id: "m2-hypotes", text: "Hypotesdriven felsökning i stället för gissning." },
         { id: "m2-isolera", text: "Isolera och återskapa ett fel." },
         { id: "m2-stack", text: "Läsa och tolka stack traces och felmeddelanden." },
         { id: "m2-rotorsak", text: "Skilja symptom från rotorsak." },
         { id: "m2-okant", text: "Strategier för att närma sig ett fel man inte förstår." }
       ]}]},
-      { title: "3. Verktyg för problemanalys · kommer", groups: [{ items: [
+      { title: "3. Verktyg för problemanalys · vecka 47", groups: [{ items: [
         { id: "m3-debugger", text: "Debuggern: breakpoints, watch, call stack och villkorade breakpoints." },
         { id: "m3-loggning", text: "Loggning." },
         { id: "m3-ovriga", text: "Övriga analysverktyg i .NET, till exempel profilering." },
@@ -158,6 +183,10 @@ const TRACKS = [
     title: "Bandage Castle",
     lead: "Lärarens övningar. Du är nyanställd junior på ett vårdhem för monster. Gör delarna i ordning, skriv svaren i en egen fil och ändra ingen kod förrän en övning ber om det. Fastnar du mer än 20 minuter: skriv ner vad du provat och fråga. Fördjupning kan hoppas över första varvet. Fler delar kommer.",
     days: [
+      { title: "Del 0 · Express för dig som kan .NET", groups: [{ items: [
+        { id: "bc-0-las", text: "0.1–0.5 Läs: vad Express är, pipelinen i app.ts, uppslagstabellen .NET och Express, samma endpoint i båda världarna och tre saker som förvirrar." },
+        { id: "bc-0-6", text: "0.6 Reflektera: ordningen för authenticate, var exceptions fångas i Express, och vilken rad i tabellen som tar längst tid att vänja sig vid." }
+      ]}]},
       { title: "Del 1 · Kom igång", groups: [{ items: [
         { id: "bc-1-1", text: "1.1 Installera och starta enligt README steg 1 till 7. Anteckna där README inte stämmer." },
         { id: "bc-1-2", text: "1.2 Vad gör npm run setup? Beskriv scripts/setup.ts i 3–5 punkter. Skillnad mot db:reset?" },
@@ -204,6 +233,7 @@ const TRACKS = [
         { id: "bc-4-8", text: "4.8 Skriv en egen ADR. (fördjupning)", sub: true }
       ]}]},
       { title: "Del 5 · Att följa ett klick", groups: [{ items: [
+        { id: "bc-5-ex", text: "Exempel: placera ett monster i en lya, steg 1–7 och frågorna." },
         { id: "bc-5-1", text: "5.1 Labb: verktygslådan. Network-fliken, Copy as cURL och PRISMA_LOG." },
         { id: "bc-5-2", text: "5.2 Labb: från knapp till databas. Bokningsförfrågan och godkännande." },
         { id: "bc-5-3", text: "5.3 Labb: vägen tillbaka. React Query, queryKey och invalidateQueries." },
@@ -213,6 +243,150 @@ const TRACKS = [
         { id: "bc-5-7", text: "5.7 Roller och behörighet: kan en owner nå något den inte borde?" },
         { id: "bc-5-8", text: "5.8 Rita en beroendegraf för två flöden från olika år." },
         { id: "bc-5-9", text: "5.9 Samma klick, två vägar: Billing v2 via v2bridge.ts. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 6 · Historiken", groups: [{ items: [
+        { id: "bc-6-1", text: "6.1 Vilka har jobbat här? git shortlog -sn." },
+        { id: "bc-6-2", text: "6.2 Tidslinje från första commit till i dag, indelad i epoker." },
+        { id: "bc-6-3", text: "6.3 Den första veckan: git log --reverse --stat." },
+        { id: "bc-6-4", text: "6.4 Merges och brancher: git log --merges och --graph." },
+        { id: "bc-6-5", text: "6.5 En fils livshistoria, till exempel App.tsx." },
+        { id: "bc-6-6", text: "6.6 Var kommer det här ifrån? git log -S (pickaxe)." },
+        { id: "bc-6-7", text: "6.7 Dokumentation som hängde efter: CHANGELOG.md." },
+        { id: "bc-6-8", text: "6.8 Labb: git bisect. Supplies-länken som leder till 404." },
+        { id: "bc-6-9", text: "6.9 En revert. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 7 · Issues och arbetsflöde", groups: [{ items: [
+        { id: "bc-7-1", text: "7.1 Översikt: öppna issues och etiketter." },
+        { id: "bc-7-2", text: "7.2 Bra och dåliga issues." },
+        { id: "bc-7-3", text: "7.3 Triage av tre issues med needs-triage." },
+        { id: "bc-7-4", text: "7.4 Dubbletter." },
+        { id: "bc-7-5", text: "7.5 Kundens röst: #15, #16, #17 och #30." },
+        { id: "bc-7-ex", text: "Exempel: finns funktionen redan? (#23)" },
+        { id: "bc-7-6", text: "7.6 Labb: är felet redan lagat? (#19 och #5)" },
+        { id: "bc-7-7", text: "7.7 Labb: är det en bugg? (#20)" },
+        { id: "bc-7-8", text: "7.8 Labb: för stor för en issue. (#24)" },
+        { id: "bc-7-9", text: "7.9 Labb: ett test som ibland misslyckas. (#26)" },
+        { id: "bc-7-10", text: "7.10 Labb: ett säkerhetsfel i en publik issue. (#17) Krävs för felsökningens 3.2." },
+        { id: "bc-7-11", text: "7.11 Labb: från issue till kod." },
+        { id: "bc-7-12", text: "7.12 Labb: granska en PR. (#27)" },
+        { id: "bc-7-13", text: "7.13 Dina egna fynd." },
+        { id: "bc-7-14", text: "7.14 Gör det på riktigt. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Avslutning", groups: [{ items: [
+        { id: "bc-av-tabell", text: "Översikt: tabell per del med gjorda uppgifter, inte gjorda och varför, och fördjupningar." },
+        { id: "bc-av-sida", text: "Bandage Castle på en sida: arkitekturbild, tidslinje, tre filer att läsa först, tre ställen att vara försiktig med och en förbättring av docs." },
+        { id: "bc-av-reflektion", text: "Reflektion, 150–250 ord per fråga: dokumentationen, Claude Code, historiken, från .NET och nästa kodbas." },
+        { id: "bc-av-med", text: "Vad tar du med dig?" },
+        { id: "bc-av-in", text: "Lämna in svarsdokumentet i Classroom." }
+      ]}]}
+    ]
+  },
+  {
+    id: "felsok", tab: "Felsökning", dates: "v47",
+    title: "Bandage Castle: Felsökningsstrategi",
+    lead: "Leta fel med metod i stället för att gissa. Stå på main med orörd kod och kör npm run db:reset före varje del. Skriv ett felsökningsprotokoll för varje fel: Symptom, Återskapa, Hypoteser, Rotorsak och Åtgärd. Labbar och vanliga övningar är obligatoriska, fördjupning är frivillig.",
+    days: [
+      { title: "Innan du börjar", groups: [{ items: [
+        { id: "fs-0-krav", text: "Från onboardingen: Del 1, labbarna i Del 5, Del 6 och 7.10, plus rutan om Claude Code i Del 7." },
+        { id: "fs-0-main", text: "Stå på main med orörd kod och kör npm run db:reset." }
+      ]}]},
+      { title: "Del 1 · Symptom och rotorsak", groups: [{ items: [
+        { id: "fs-1-1", text: "1.1 Labb: samma faktura, två belopp. formatGP och flyttal." },
+        { id: "fs-1-2", text: "1.2 Lagret: Dragon-grade burn salve vid exakt gränsvärdet." },
+        { id: "fs-1-3", text: "1.3 Veckoschemat: Igor har minus 32 timmar." },
+        { id: "fs-1-4", text: "1.4 Fakturaraden Lines. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 2 · Återskapa och isolera", groups: [{ items: [
+        { id: "fs-2-1", text: "2.1 Labb: datumet som flyttar sig. Samma som din datumbugg, skriv protokollet." },
+        { id: "fs-2-2", text: "2.2 Load more: tickets som aldrig dyker upp." },
+        { id: "fs-2-3", text: "2.3 Kuriren: Old Featherbottom på två resor samtidigt." },
+        { id: "fs-2-4", text: "2.4 Platserna i lyan: fler än tre samtidigt. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 3 · Felmeddelanden och stack traces", groups: [{ items: [
+        { id: "fs-3-1", text: "3.1 Labb: den vita sidan. Pebble och TypeError." },
+        { id: "fs-3-2", text: "3.2 Sökningen som inget gör: O'Brien. Kräver 7.10." },
+        { id: "fs-3-3", text: "3.3 Testet som är avstängt: lateDays. Du har redan hittat felet." },
+        { id: "fs-3-4", text: "3.4 Många fel på en gång: @ts-nocheck. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 4 · Hypotesdriven felsökning", groups: [{ items: [
+        { id: "fs-4-1", text: "4.1 Labb: månaden som är fel. getMonth räknar från 0." },
+        { id: "fs-4-2", text: "4.2 Åldern: monster som är ett år för gamla." },
+        { id: "fs-4-3", text: "4.3 Hiring Hall: monster under behandling i Available soon." },
+        { id: "fs-4-4", text: "4.4 Audit-loggen: bara en av två ändringar syns. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 5 · Ett fel du inte förstår", groups: [{ items: [
+        { id: "fs-5-1", text: "5.1 Labb: fel kund på startsidan. React Query och staleTime." },
+        { id: "fs-5-2", text: "5.2 Igor skriver: den gamla rollen STAFF. Din hypotes från 2.2. (fördjupning)", sub: true },
+        { id: "fs-5-3", text: "5.3 Basilisken och tuppormen: regeln gäller åt ett håll." },
+        { id: "fs-5-4", text: "5.4 Skiftbytet: Take it mot admin-formuläret." },
+        { id: "fs-5-5", text: "5.5 Kurirresan med Billing v2. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 6 · Efter att du hittat felet", groups: [{ items: [
+        { id: "fs-6-1", text: "6.1 Labb: fem varför för lateDays. Du har gjort det mesta redan." },
+        { id: "fs-6-2", text: "6.2 Guldet överallt: alla funktioner som formaterar guld." },
+        { id: "fs-6-3", text: "6.3 Två klockor: två kontroller av överlappande tider. (fördjupning)", sub: true },
+        { id: "fs-6-4", text: "6.4 Fem varför på egen hand. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Avslutning", groups: [{ items: [
+        { id: "fs-av-tabell", text: "Översikt: tabell med labbar och övningar per del, och vad som inte gjorts och varför." },
+        { id: "fs-av-basta", text: "Ditt bästa protokoll från en Öva själv-uppgift, med motivering." },
+        { id: "fs-av-reflektion", text: "Reflektion, 150–250 ord per fråga: gissning eller metod, symptom och rotorsak, felmeddelanden, Claude Code och din egen checklista." },
+        { id: "fs-av-med", text: "Vad tar du med dig från veckan?" },
+        { id: "fs-av-in", text: "Lämna in svarsdokumentet i Classroom." }
+      ]}]}
+    ]
+  },
+  {
+    id: "problem", tab: "Problemanalys", dates: "v47",
+    title: "Bandage Castle: Problemanalys",
+    lead: "Verktygen som gör felsökningen snabbare: debuggern, loggar och prestandamätning. Skriv samma protokoll som i felsökningen, med en extra rubrik: Verktyg. Stå på main och kör npm run db:reset före varje del. Labbar och vanliga övningar är obligatoriska.",
+    days: [
+      { title: "Innan du börjar", groups: [{ items: [
+        { id: "pa-0-krav", text: "Onboardingens Del 1 och labbarna i Del 5, och felsökningens protokoll och Del 2–3." },
+        { id: "pa-0-debug", text: "Starta appen med debuggern: JavaScript Debug Terminal och npm run dev. Raden Debugger attached ska synas." }
+      ]}]},
+      { title: "Del 1 · Debuggern", groups: [{ items: [
+        { id: "pa-1-1", text: "1.1 Labb: två belopp på samma faktura. ENABLE_BILLING_V2=\"false\" räknas som sant." },
+        { id: "pa-1-2", text: "1.2 Felsök ett test: lateDays med brytpunkt och Debug Console." },
+        { id: "pa-1-3", text: "1.3 Debuggern i webbläsaren: formatGP och faktura #11." },
+        { id: "pa-1-4", text: "1.4 Körschemat: stega genom sorteringen i stopsFor. (fördjupning)", sub: true },
+        { id: "pa-1-5", text: "1.5 Testet som inte kan misslyckas: Promise i toBeTruthy. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 2 · Watch, call stack och villkorade brytpunkter", groups: [{ items: [
+        { id: "pa-2-1", text: "2.1 Labb: artsidan under luppen. Villkorad brytpunkt, watch, call stack och hit count." },
+        { id: "pa-2-2", text: "2.2 Hesters måltider i buildSchedule." },
+        { id: "pa-2-3", text: "2.3 Den saknade ticketen: nextCursor med watch." },
+        { id: "pa-2-4", text: "2.4 Nattpassen: villkorad brytpunkt i shiftHours. (fördjupning)", sub: true },
+        { id: "pa-2-5", text: "2.5 Den sällsynta dubbletten i reference.test.ts. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 3 · Loggning", groups: [{ items: [
+        { id: "pa-3-1", text: "3.1 Labb: vad loggar appen? console, PRISMA_LOG, logpoint och en anropslogg." },
+        { id: "pa-3-2", text: "3.2 Vilken sida frågar mest? Räkna frågorna för fyra sidor." },
+        { id: "pa-3-3", text: "3.3 Vad ska inte loggas?" },
+        { id: "pa-3-4", text: "3.4 En kapplöpning i loggen. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 4 · Stack traces och fel i en körande app", groups: [{ items: [
+        { id: "pa-4-1", text: "4.1 Labb: var kastades felet? /api/lairs/abc, Caught och Uncaught Exceptions." },
+        { id: "pa-4-2", text: "4.2 Stanna på felet i webbläsaren: Pebble." },
+        { id: "pa-4-3", text: "4.3 Rad 23 eller rad 8? Source maps." },
+        { id: "pa-4-4", text: "4.4 Bruset i inloggningen: jsonwebtoken. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 5 · Profilering och prestanda", groups: [{ items: [
+        { id: "pa-5-1", text: "5.1 Labb: varför gör artsidan så många frågor? N+1 och Priyas återställda förbättring." },
+        { id: "pa-5-2", text: "5.2 En CPU-profil." },
+        { id: "pa-5-3", text: "5.3 Vattenfallet på startsidan. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Del 6 · Rätt verktyg för rätt problem", groups: [{ items: [
+        { id: "pa-6-1", text: "6.1 Labb: debuggern som aldrig stannar. Fel kund på startsidan." },
+        { id: "pa-6-2", text: "6.2 Välj verktyg för fem situationer, och pröva minst två." },
+        { id: "pa-6-3", text: "6.3 Ett gammalt fel med nya verktyg. (fördjupning)", sub: true }
+      ]}]},
+      { title: "Avslutning", groups: [{ items: [
+        { id: "pa-av-tabell", text: "Översikt: tabell per del med labbar, övningar, och vad som inte gjorts och varför." },
+        { id: "pa-av-basta", text: "Ditt bästa protokoll, med rubriken Verktyg och en motivering." },
+        { id: "pa-av-reflektion", text: "Reflektion, 150–250 ord per fråga: debuggern, fel verktyg, loggning, mät först och från .NET." },
+        { id: "pa-av-med", text: "Vad tar du med dig?" },
+        { id: "pa-av-in", text: "Lämna in svarsdokumentet i Classroom." }
       ]}]}
     ]
   },
@@ -355,7 +529,11 @@ const TRACKS = [
         { id: "v46-to-fm", text: "Förmiddag: föreläsning på veckans tema." },
         { id: "v46-to-em", text: "Eftermiddag: arbete med Bandage Castle. Fullt fokus på det den här veckan och början av nästa." },
         { id: "v46-to-deepwiki", text: "Prova AI för att lära känna en kodbas: deepwiki.com. Jämför med det jag själv kommit fram till.", link: "https://deepwiki.com/" },
-        { id: "v46-to-bild", text: "Bilden från föreläsningen: vilka teknologier, ramverk och begrepp känner jag igen?" }
+        { id: "v46-to-bild", text: "Bilden från föreläsningen: vilka teknologier, ramverk och begrepp känner jag igen?" },
+        { id: "v46-to-pengar", text: "Pengar: C# har decimal, JavaScript har bara flyttal i number. Koppla till ADR-006 i Bandage Castle." },
+        { id: "v46-to-check", text: "Självtest: om någon beskriver en vy som ska ändras, hittar jag mapparna och filerna i både frontend och backend?" },
+        { id: "v46-to-adr", text: "ADR, Architecture Decision Record: vad det är och hur en mall ser ut." },
+        { id: "v46-to-sanning", text: "Dokumentation i en värld med AI: one source of truth. Ligger sanningen i koden eller i dokumentationen? Leta diffar mellan dokumentation och kod." }
       ]}]},
       { title: "Fredag 13 nov · Eget arbete", groups: [{ items: [
         { id: "v46-fr-rep", text: "Repetera veckodokumentet och jobba med övningarna i Bandage Castle." },
@@ -367,8 +545,165 @@ const TRACKS = [
       ]}]}
     ]
   },
-  { id: "v47", tab: "Vecka 47", dates: "16–20 nov", title: "Vecka 47", lead: "", days: [] },
-  { id: "v48", tab: "Vecka 48", dates: "23–27 nov", title: "Vecka 48", lead: "", days: [] },
+  {
+    id: "v47", tab: "Vecka 47", dates: "16–20 nov",
+    title: "Vecka 47: felsökningsstrategi och problemanalys",
+    lead: "Kursens moment 2 och 3. Måndag i Aulan, onsdag och fredag i sal 4, tisdag och torsdag eget arbete.",
+    days: [
+      { title: "Måndag 16 nov · Aulan", groups: [{ items: [
+        { id: "v47-mo-intro", text: "Föreläsning: felsökningsstrategier och Bandage Castle Felsökningsstrategi." },
+        { id: "v47-mo-symptom", text: "Symptom och rotorsak: lös inte symptomet, hitta orsaken. Är det datan eller visningen?" },
+        { id: "v47-mo-issues", text: "Läs issues-listan på GitHub. Notera taggarna och hur olika issues är skrivna.", link: "https://github.com/niklas-mardby/bandage-castle/issues" },
+        { id: "v47-mo-protokoll", text: "Exempelprotokollen för #25, #28, #26 och #7: jämför det mindre bra med det bra." },
+        { id: "v47-mo-isolera", text: "Återskapa och isolera: krymp till ett lager, en användare och färre steg." },
+        { id: "v47-mo-fel", text: "Felmeddelanden och stack traces: typ, meddelande och stack trace. Läs stacken uppifrån, hoppa över node_modules, och titta i Console, Network och serverns terminal." },
+        { id: "v47-mo-hypotes", text: "Hypotesdriven felsökning: testa det billigaste först och vilja att hypoteserna faller. Hypotestabellen med kolumnen Om den stämmer ser jag." },
+        { id: "v47-mo-forstar", text: "Ett fel du inte förstår: kolla dina antaganden, och reflektera efteråt över varför du inte förstod det." },
+        { id: "v47-mo-claude", text: "Claude Code som gummianka: be om en strategi, inte om svaret." },
+        { id: "v47-mo-meta", text: "Efter felet: finns samma fel på fler ställen?" }
+      ]}]},
+      { title: "Tisdag 17 nov · Eget arbete", groups: [{ items: [
+        { id: "v47-ti-felsok", text: "Eget arbete med Bandage Castle Felsökningsstrategi." }
+      ]}]},
+      { title: "Onsdag 18 nov · Sal 4", groups: [{ items: [
+        { id: "v47-on-rep", text: "Repetition: strategin för ett fel du inte förstår i sex steg. Stanna och beskriv, återskapa, följ datan bakåt, jämför med ett fall som fungerar, avgränsa i tid, tidsboxa och be om hjälp." },
+        { id: "v47-on-ai", text: "Om AI och branschen: videon The Industry Is Catching Up. Titta igen och anteckna begrepp och personer." },
+        { id: "v47-on-persona", text: "Forma din yrkespersona: följ bra personer, till exempel Matt Pocock, hitta innehåll och testa i eget projekt." },
+        { id: "v47-on-intro", text: "Föreläsning: problemanalys och Bandage Castle Problemanalys." },
+        { id: "v47-on-demo", text: "Demo i debuggern: brytpunkt i bokning av besök, stega igenom, villkorad brytpunkt i habitat.ts och watches." },
+        { id: "v47-on-logg", text: "Loggning: kan debuggern hjälpa när en kund säger att fakturan var fel i fredags? En bra loggrad svarar på när, vem, vad, hur det gick och hur lång tid det tog. Logpoint på /api/lairs/abc." },
+        { id: "v47-on-stack", text: "Stack traces och fel i en körande app: caught och uncaught exceptions." },
+        { id: "v47-on-prof", text: "Profilering: hur länge med Network Timing, hur många gånger med PRISMA_LOG, och var i koden med Take Performance Profile." },
+        { id: "v47-on-ratt", text: "Rätt verktyg: vad betyder det när ett verktyg inte ger något utslag? Utmaning: vilket verktyg för \"fakturan visar 50 gp men listan 75 gp\" och \"artsidan är långsam i produktion\"?" }
+      ]}]},
+      { title: "Torsdag 19 nov · Eget arbete", groups: [{ items: [
+        { id: "v47-to-eget", text: "Eget arbete med kursmaterialet." }
+      ]}]},
+      { title: "Fredag 20 nov · Sal 4", groups: [{ items: [
+        { id: "v47-fr-eget", text: "Eget arbete med kursmaterialet." }
+      ]}]}
+    ]
+  },
+  {
+    id: "v48", tab: "Vecka 48", dates: "23–27 nov",
+    title: "Vecka 48: avsluta kursen",
+    lead: "Grupparbetet om Bandage Castle börjar. Den personliga inlämningen ska in fredag 27 november.",
+    days: [
+      { title: "Personlig inlämning, eget arbete", groups: [{ items: [
+        { id: "v48-in-eko", text: "Ekosystemet: förklaringar för alla begrepp, och länk till arket delat för alla med länken." },
+        { id: "v48-in-kodlas", text: "Kodläsning v.45: anteckningar, ett par timmar." },
+        { id: "v48-in-mapptrad", text: "Mappträdsövningar: anteckningar från övning 1–7 med Daniel." },
+        { id: "v48-in-toolbox", text: "toolbox-rocket: anteckningar." },
+        { id: "v48-in-bc", text: "Bandage Castle: 50–80 procent, med anteckningar." },
+        { id: "v48-in-felsok", text: "Bandage Castle Felsökningsstrategi: 50–80 procent." },
+        { id: "v48-in-problem", text: "Bandage Castle Problemanalys: 50–80 procent." },
+        { id: "v48-in-ovrigt", text: "Övrigt: Transportfactory, förhören, framstegssidan och buggfynden." },
+        { id: "v48-in-lamna", text: "Lämna in dokumentet i Classroom senast fredag 27 november kl. 23:59." }
+      ]}]},
+      { title: "Grupparbete", groups: [{ items: [
+        { id: "v48-gr-grupp", text: "Hitta en grupp, helst tre personer. Säg till läraren om du vill vara med någon särskild." },
+        { id: "v48-gr-start", text: "Läs detaljerna i Classroom, som kommer fredag 20 november." },
+        { id: "v48-gr-arbete", text: "Samarbeta och sammanställ vad ni lärt er från Bandage Castle." },
+        { id: "v48-gr-pres", text: "Presentation i gruppen fredag 27 november, sista kursdagen. Gruppens inlämning i Classroom senast kl. 23:59 samma dag." }
+      ]}]}
+    ]
+  },
+  {
+    id: "efter", tab: "Efter kursen", dates: "när jag vill",
+    title: "Övningar att göra efter kursen",
+    lead: "Allt i lärarens material som inte ingick i inlämningen. Videorna och veckans frivilliga frågor finns kvar i veckoflikarna, och ogjorda delar av Bandage Castle i de flikarna.",
+    days: [
+      { title: "Kodläsning v.45 · gjort 1, 2, 3, 4 och 13", groups: [{ items: [
+        { id: "ek-kl-5", text: "Övning 5: Former och switchar", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-6", text: "Övning 6: Lagring som inte går att spara i", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-7", text: "Övning 7: Ett interface för allt", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-8", text: "Övning 8: Dolda beroenden", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-9", text: "Övning 9: Vem räknar ut summan?", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-10", text: "Övning 10: Fem booleans", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-11", text: "Övning 11: Arvet som exploderade", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-12", text: "Övning 12: Den globala cachen", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-14", text: "Övning 14: Order med booleans", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-15", text: "Övning 15: Mycket SOLID, lite innehåll", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-16", text: "Övning 16: Finns det något att förbättra?", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-17", text: "Övning 17: DRY som gick för långt", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" },
+        { id: "ek-kl-18", text: "Övning 18: Kassan", link: "https://docs.google.com/document/d/1JaeSnQbDEEkooc-yjI5oDbYcCdcNQhYJhvlRWIMgxwA/edit" }
+      ]}]},
+      { title: "Mappträd · anteckningar som saknas", groups: [{ items: [
+        { id: "ek-mtn-3", text: "Övning 3: Hitta kodlukterna. Skriv anteckningar.", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mtn-5", text: "Övning 5: Feature folders. Skriv anteckningar.", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mtn-6", text: "Övning 6: Fullstack-monorepo. Skriv anteckningar.", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mtn-7", text: "Övning 7: Bakgrundsjobb och messaging. Skriv anteckningar.", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" }
+      ]}]},
+      { title: "Mappträd · övning 8 till 22", groups: [{ items: [
+        { id: "ek-mt-8", text: "Övning 8: Prestanda, caching och latency", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-9", text: "Övning 9: Modular monolith", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-10", text: "Övning 10: En microservices-plattform", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-11", text: "Övning 11: Multi-tenant SaaS", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-12", text: "Övning 12: Event sourcing och CQRS", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-13", text: "Övning 13: Resiliens under hög belastning", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-14", text: "Övning 14: En data- och analysplattform", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-15", text: "Övning 15: Ett globalt multi-region-system", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-16", text: "Övning 16: Säkerhet och autentisering", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-17", text: "Övning 17: Observability i praktiken", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-18", text: "Övning 18: API-design och versionering", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-19", text: "Övning 19: Frontendarkitektur bortom grunderna", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-20", text: "Övning 20: Legacy-kod", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-21", text: "Övning 21: Från mappträd till arkitekturdiagram", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" },
+        { id: "ek-mt-22", text: "Övning 22: Designa ditt eget, öppen uppgift", link: "https://docs.google.com/document/d/1tdMlawmhsFgeC48MoevmQ7W0FxWjLuDVfqI_V17_HJA/edit" }
+      ]}]},
+      { title: "toolbox-rocket · Refaktorera till ett mönster", groups: [{ items: [
+        { id: "ek-tb-shipping-cost-calculator", text: "shipping-cost-calculator", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/01-refactor/shipping-cost-calculator" },
+        { id: "ek-tb-order-notifications", text: "order-notifications", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/01-refactor/order-notifications" },
+        { id: "ek-tb-weather-service-wrappers", text: "weather-service-wrappers", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/01-refactor/weather-service-wrappers" },
+        { id: "ek-tb-subscription-reminders", text: "subscription-reminders", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/01-refactor/subscription-reminders" },
+        { id: "ek-tb-legacy-payment-gateway", text: "legacy-payment-gateway", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/01-refactor/legacy-payment-gateway" },
+        { id: "ek-tb-order-api-pipeline", text: "order-api-pipeline", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/01-refactor/order-api-pipeline" }
+      ]}]},
+      { title: "toolbox-rocket · Hitta mönstret i .NET", groups: [{ items: [
+        { id: "ek-tb-dotnet-pattern-match", text: "dotnet-pattern-match", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/02-spot-the-pattern/dotnet-pattern-match" },
+        { id: "ek-tb-stream-layers", text: "stream-layers", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/02-spot-the-pattern/stream-layers" },
+        { id: "ek-tb-ef-core-under-the-hood", text: "ef-core-under-the-hood", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/02-spot-the-pattern/ef-core-under-the-hood" },
+        { id: "ek-tb-frontend-reactive-state", text: "frontend-reactive-state", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/02-spot-the-pattern/frontend-reactive-state" },
+        { id: "ek-tb-mystery-codebase", text: "mystery-codebase", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/02-spot-the-pattern/mystery-codebase" }
+      ]}]},
+      { title: "toolbox-rocket · Välj mönster, utan kod", groups: [{ items: [
+        { id: "ek-tb-webshop-scenarios", text: "webshop-scenarios", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/03-pick-the-pattern/webshop-scenarios" },
+        { id: "ek-tb-pattern-or-plain-code", text: "pattern-or-plain-code", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/03-pick-the-pattern/pattern-or-plain-code" },
+        { id: "ek-tb-competing-patterns", text: "competing-patterns", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/03-pick-the-pattern/competing-patterns" },
+        { id: "ek-tb-legacy-modernization", text: "legacy-modernization", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/03-pick-the-pattern/legacy-modernization" },
+        { id: "ek-tb-booking-system-design", text: "booking-system-design", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/03-pick-the-pattern/booking-system-design" }
+      ]}]},
+      { title: "toolbox-rocket · Bygg mönstret själv", groups: [{ items: [
+        { id: "ek-tb-notification-observer", text: "notification-observer", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/04-build-from-scratch/notification-observer" },
+        { id: "ek-tb-pizza-order-builder", text: "pizza-order-builder", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/04-build-from-scratch/pizza-order-builder" },
+        { id: "ek-tb-payment-provider-adapter", text: "payment-provider-adapter", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/04-build-from-scratch/payment-provider-adapter" },
+        { id: "ek-tb-message-sender-decorators", text: "message-sender-decorators", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/04-build-from-scratch/message-sender-decorators" },
+        { id: "ek-tb-repository-and-unit-of-work", text: "repository-and-unit-of-work", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/04-build-from-scratch/repository-and-unit-of-work" },
+        { id: "ek-tb-mini-mediator", text: "mini-mediator", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/04-build-from-scratch/mini-mediator" }
+      ]}]},
+      { title: "toolbox-rocket · Kritisera överanvändning", groups: [{ items: [
+        { id: "ek-tb-one-algorithm-strategy", text: "one-algorithm-strategy", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique/one-algorithm-strategy" },
+        { id: "ek-tb-factory-of-factories", text: "factory-of-factories", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique/factory-of-factories" },
+        { id: "ek-tb-interface-for-everything", text: "interface-for-everything", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique/interface-for-everything" },
+        { id: "ek-tb-event-ping-pong", text: "event-ping-pong", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique/event-ping-pong" },
+        { id: "ek-tb-repository-over-ef-core", text: "repository-over-ef-core", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique/repository-over-ef-core" },
+        { id: "ek-tb-enterprise-todo-api", text: "enterprise-todo-api", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/05-overuse-critique/enterprise-todo-api" }
+      ]}]},
+      { title: "toolbox-rocket · Ändringsbeställning", groups: [{ items: [
+        { id: "ek-tb-report-export-formats", text: "report-export-formats", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/06-change-request/report-export-formats" },
+        { id: "ek-tb-notification-channels", text: "notification-channels", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/06-change-request/notification-channels" },
+        { id: "ek-tb-product-catalog-caching", text: "product-catalog-caching", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/06-change-request/product-catalog-caching" },
+        { id: "ek-tb-second-payment-provider", text: "second-payment-provider", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/06-change-request/second-payment-provider" },
+        { id: "ek-tb-customer-audit-trail", text: "customer-audit-trail", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/06-change-request/customer-audit-trail" },
+        { id: "ek-tb-multi-tenant-pricing", text: "multi-tenant-pricing", link: "https://github.com/niklas-mardby/toolbox-rocket/tree/main/exercises/06-change-request/multi-tenant-pricing" }
+      ]}]},
+      { title: "Arkitekturdiagram", groups: [{ items: [
+        { id: "ek-ad-las", text: "Läs självstudieguiden om arkitekturdiagram och C4.", link: "https://docs.google.com/document/d/1139Ci6-Ip3BkUKfsqaDGMkIgltESKWyhj9JnXANbnQ0/edit" },
+        { id: "ek-ad-c4", text: "Rita Context och Container för ett eget projekt, till exempel Transportfactory, och kör checklistan i guiden." },
+        { id: "ek-ad-seq", text: "Rita ett sequence diagram i Mermaid för ett flöde, till exempel en bokning i Bandage Castle.", link: "https://mermaid.live" }
+      ]}]}
+    ]
+  },
   {
     id: "wiki", tab: "Wikin", dates: "självstudier",
     title: "Självstudieserien på wikin",
@@ -410,6 +745,92 @@ const TRACKS = [
   }
 ];
 
+// GRUPPEN. Vad varje medlem har gjort i de tre Bandage Castle-dokumenten.
+// Status: "klar", "nastan", "delvis", "inget" eller "okant". Lukas räknas fram från bockarna.
+const GROUP_TRACK = {
+  id: "grupp", tab: "Gruppen", dates: "v48", days: [], custom: "group",
+  title: "Gruppen och Bandage Castle",
+  lead: "Vad var och en har gjort i onboardingen, Felsökning och Problemanalys. Använd tabellerna för att fördela vem som presenterar vad, och se vilka delar ingen har gjort."
+};
+const MEMBERS = ["Lukas", "Filip", "Daniel", "Christian"];
+const DOCS = [
+  { id: "bc", title: "Onboarding", parts: [
+    { n: 0, name: "Express för .NET", Filip: ["okant", "Inte nämnt"], Daniel: ["inget", ""], "Christian": ["klar", ""] },
+    { n: 1, name: "Kom igång", Filip: ["klar", "Plus alla fördjupningar"], Daniel: ["klar", "Utan fördjupning"], "Christian": ["klar", "Till 1.6"] },
+    { n: 2, name: "Mappstrukturen", Filip: ["delvis", "2.1–2.3"], Daniel: ["delvis", "Bara 2.1"], "Christian": ["klar", "Till 2.7"] },
+    { n: 3, name: "Principerna", Filip: ["delvis", "3.1–3.4"], Daniel: ["delvis", "Ungefär hälften"], "Christian": ["nastan", "Till 3.8"] },
+    { n: 4, name: "Arkitekturen", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 4.7"] },
+    { n: 5, name: "Följa ett klick", Filip: ["nastan", "Nästan alla, plus fördjupning"], Daniel: ["nastan", "Till 5.8"], "Christian": ["inget", ""] },
+    { n: 6, name: "Historiken", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 7, name: "Issues", Filip: ["nastan", "Nästan allt"], Daniel: ["nastan", "Nästan hela"], "Christian": ["inget", ""] }
+  ]},
+  { id: "fs", title: "Felsökningsstrategi", parts: [
+    { n: 1, name: "Symptom och rotorsak", Filip: ["delvis", "Labb 1.1, även i gruppen"], Daniel: ["delvis", "Labb 1.1 i gruppen"], "Christian": ["klar", "Till 1.3"] },
+    { n: 2, name: "Återskapa och isolera", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 2.3"] },
+    { n: 3, name: "Felmeddelanden och stack traces", Filip: ["klar", "3.1 och 3.3 i gruppen"], Daniel: ["klar", "3.1 och 3.3 i gruppen"], "Christian": ["klar", "3.1 och 3.3 i gruppen"] },
+    { n: 4, name: "Hypotesdriven felsökning", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 4.3"] },
+    { n: 5, name: "Ett fel du inte förstår", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 6, name: "Efter att du hittat felet", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] }
+  ]},
+  { id: "pa", title: "Problemanalys", parts: [
+    { n: 1, name: "Debuggern", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["klar", "Till 1.3"] },
+    { n: 2, name: "Watch, call stack och villkor", Filip: ["delvis", "Labb 2.1 i gruppen"], Daniel: ["delvis", "Labb 2.1 i gruppen"], "Christian": ["delvis", "Labb 2.1 i gruppen"] },
+    { n: 3, name: "Loggning", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 4, name: "Stack traces i en körande app", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 5, name: "Profilering och prestanda", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] },
+    { n: 6, name: "Rätt verktyg", Filip: ["inget", ""], Daniel: ["inget", ""], "Christian": ["inget", ""] }
+  ]}
+];
+const STATUS = { klar: "Klar", nastan: "Nästan", delvis: "Delvis", inget: "Inget", okant: "?" };
+
+function lukasStatus(docId, n) {
+  const track = TRACKS.find(t => t.id === { bc: "bandage", fs: "felsok", pa: "problem" }[docId]);
+  const items = allItems(track).filter(i => !i.sub && i.id.startsWith(docId + "-" + n + "-"));
+  if (!items.length) return ["okant", ""];
+  const c = countOf(items), r = c / items.length;
+  const s = r === 1 ? "klar" : r >= 0.6 ? "nastan" : c > 0 ? "delvis" : "inget";
+  return [s, c + " av " + items.length];
+}
+
+function renderGroup(view) {
+  DOCS.forEach(doc => {
+    const s = document.createElement("section"); s.className = "day";
+    const head = document.createElement("div"); head.className = "day-head";
+    const h3 = document.createElement("h3"); h3.textContent = doc.title;
+    head.append(h3); s.append(head);
+    const scroll = document.createElement("div"); scroll.className = "gscroll";
+    const table = document.createElement("table"); table.className = "gtable";
+    const thead = document.createElement("thead"); const hr = document.createElement("tr");
+    ["Del", ...MEMBERS, "Kan presentera"].forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.append(th); });
+    thead.append(hr); table.append(thead);
+    const tbody = document.createElement("tbody");
+    doc.parts.forEach(p => {
+      const tr = document.createElement("tr");
+      const td0 = document.createElement("td"); td0.className = "gpart";
+      td0.textContent = p.n + " " + p.name; tr.append(td0);
+      const strong = [];
+      MEMBERS.forEach(m => {
+        const [st, note] = m === "Lukas" ? lukasStatus(doc.id, p.n) : (p[m] || ["okant", ""]);
+        if (st === "klar" || st === "nastan") strong.push(m);
+        const td = document.createElement("td");
+        const chip = document.createElement("span"); chip.className = "gchip g-" + st; chip.textContent = STATUS[st];
+        td.append(chip);
+        if (note) { const sm = document.createElement("div"); sm.className = "gnote"; sm.textContent = note; td.append(sm); }
+        tr.append(td);
+      });
+      const tdc = document.createElement("td"); tdc.className = strong.length ? "gwho" : "gwho gnone";
+      tdc.textContent = strong.length ? strong.join(", ") : "Ingen";
+      tr.append(tdc);
+      tbody.append(tr);
+    });
+    table.append(tbody); scroll.append(table); s.append(scroll);
+    view.append(s);
+  });
+  const f = document.createElement("p"); f.className = "gfoot";
+  f.textContent = "Lukas kolumn räknas fram från bockarna i flikarna, utan fördjupningar. De andras kolumner bygger på vad de berättade måndag 23 november, plus gruppens labbar onsdag 25 november: Felsökning 1.1, 3.1 och 3.3 och Problemanalys 2.1.";
+  view.append(f);
+}
+
 function wikiItems(title, hasExercises, where) {
   const slug = title.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const items = [{ id: "wiki-las-" + slug, text: "Läs: " + title, link: w(title) }];
@@ -436,9 +857,15 @@ function current() {
   return TRACKS.find(t => t.id === h) || TRACKS[0];
 }
 
+const isWeek = t => /^v4\d$/.test(t.id);
+// Gruppfliken läggs efter Problemanalys. Den har inga bockar och räknas inte i totalen.
+TRACKS.splice(TRACKS.findIndex(t => t.id === "problem") + 1, 0, GROUP_TRACK);
+
 function renderTabs() {
   const cur = current();
   $("tabs").innerHTML = "";
+  $("weeks").innerHTML = "";
+  $("grouptab").innerHTML = "";
   TRACKS.forEach(t => {
     const a = document.createElement("a");
     a.href = "#" + t.id;
@@ -450,7 +877,7 @@ function renderTabs() {
     n.className = "n";
     n.textContent = items.length ? countOf(items) + "/" + items.length : t.dates;
     a.append(label, n);
-    $("tabs").append(a);
+    $(t.custom === "group" ? "grouptab" : isWeek(t) ? "weeks" : "tabs").append(a);
   });
 }
 
@@ -473,6 +900,8 @@ function renderView() {
   const p = document.createElement("p"); p.textContent = t.lead || (t.dates + ". Läraren publicerar veckodokumentet senare.");
   intro.append(h2, p);
   view.append(intro);
+
+  if (t.custom === "group") { renderGroup(view); return; }
 
   if (!t.days.length) {
     const s = document.createElement("section"); s.className = "day";
